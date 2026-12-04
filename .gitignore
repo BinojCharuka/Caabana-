@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env*
+*.tsbuildinfo
+
+node_modules.partial
+
+node_modules.reused
