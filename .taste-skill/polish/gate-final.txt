@@ -1,0 +1,80 @@
+gate: checking out/index.html (place); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 25 FAIL open
+  FAIL nav-covers       div.site-ready > header.navbar.floating "Λ caabana . The cabins The experience Li"  [1440]
+       sits on top of the text "Plan your cabin stay." while the page scrolls: part of the line shows beside it
+       fix: make the fixed nav one opaque band across the whole screen, or let it scroll away with the page
+  FAIL cta              section#home  [1440, 390]
+       the hero has no button (the nav's does not count)
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL copy-headline    section#home > div.hero-title > h1 "BLISS"  [1440]
+       "BLISS" does not name what is sold (a frame cabins in sri lanka, frame, cabins, sri, from flags)
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  FAIL hero-enter       section#home  [1440]
+       the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)
+       fix: put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter
+  FAIL moment-none      (the page)  [1440]
+       a place page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page place --photo) and mount it in its own section
+  FAIL hero-screen      section#home "BLISSA little closer to nowhere.Private "  [1440]
+       the hero's content is 80px taller than the hero (scrollHeight 980, clientHeight 900): it spills out or scrolls inside it (SR-1)
+       fix: fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill
+  FAIL hero-screen      section#home > div.depth-layer  [1440]
+       the <div> ends at 900px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL section-height   div.site-ready > footer "Λ caabana.A little closer to nature.A li"  [1440]
+       the section is 567px tall (0.6 screens), 333px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   section#moments "Life aroundthe cabins.That first sip. Th"  [1440]
+       the section is 796px tall (0.9 screens), 104px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   section#packages "Choose yourcabin stay.Just the day, or a"  [1440]
+       the section is 980px tall (1.1 screens), 80px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 2 more like it: "Plan yourcabin stay.Choo", "BlissStay a little longe") (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   section#experience "BlissStay a little longer.Included inyou"  [1440]
+       the section starts at 1880px, 80px below the screen grid (2 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section      section#booking "Plan yourcabin stay.Choose your dates an"  [1440]
+       the screen at scroll 4087px (the top of section 6) shows 265px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      div.site-ready > footer "Λ caabana.A little closer to nature.A li"  [1440]
+       the screen at scroll 3600px (stride 4) shows 80px of section 6 beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 3 more like it: scroll 3571px, scroll 2700px, scroll 1800px) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading      section#packages > div.section-head.reveal > h2 "Choose yourcabin stay."  [1440]
+       headings of two sections show whole on one screen at 16 of 82 scroll positions (19.5%; at scroll 250, 300, 350, 400px), here with "A little closer to nowhere.": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges  div.site-ready "Skip to packagesΛ caabana.The cabinsThe "  [1440]
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  section#home "BLISSA little closer to nowhere.Private "  [1440]
+       the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (and 12 more like it: section#home > div.hero-images, section#home > div.hero-shade, "BLISS") (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  section#home > div.depth-layer  [1440]
+       the <div> runs 0-1440px, outside the container lines of section 1 at 72-1368px: full width is for background layers and grounds only (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  section#home > div.hero-shade  [1440]
+       a box runs 0-1440px, outside the container lines of section 1 at 72-1368px: full width is for background layers and grounds only (and 2 more like it: section#home > div.depth-layer, "© 2026 Caabana · Sri Lan") (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  section#experience > div.experience-copy.reveal > h2 "Included inyour stay."  [1440]
+       the h2 starts 728px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  div.site-ready > footer > div.footer-wordmark "caabana."  [1440]
+       1 text block starts on a left line at x 171, 99px from the container's left: text starts on the container's left, or on one split line (x 622, 732, 842) (and 1 more like it: x 104) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL row-lines        section#home > div.depth-layer  [1440]
+       the <div> ends at 1440px, past the container's right line at 1368px (SR-7)
+       fix: end it at the container's right line
+  FAIL split-pair       section#home > div.hero-bottom "A little closer to nowhere.Private A-fra"  [1440]
+       the two columns of the split start 183px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)
+       fix: top-align both columns of the split (align-items: start)
+  FAIL collide          div.site-ready > header.navbar "Λ caabana . Plan your escape"  [390, 320]
+       at the top of the page the fixed bar covers the picture "img: hero.webp": nothing scrolls it out from under the bar
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons;
+  FAIL heading-scale    section#booking > form.booking-form.reveal > h3 "Plan your escape"  [390]
+       h3 headings in 3 sizes, 16px ("Your own cosy A-frame") to 25px (x1.56)
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL container        page  [1440, 390]
+       no .wrap
+       fix: put the content in one .wrap
+  28 WARN (not blocking), first: copy-headline section#home > div.hero-title > h1 "BLIS; copy-headings section#experience > div.experience-copy; copy-headings div.inclusions > div.inclusion:nth-of-ty; copy-buttons section#booking > form.booking-form.reve; copy-actions (the page)
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 25 (rounds used up)

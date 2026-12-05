@@ -50,7 +50,7 @@
   backdrop-filter: blur(12px);
 }
 .booking {
-  background: linear-gradient(rgb(26 31 48 / 85%), rgb(26 31 48 / 85%)), url('/images/escape.png') center / cover;
+  background: linear-gradient(rgb(26 31 48 / 85%), rgb(26 31 48 / 85%)), url('/images/escape.webp') center / cover;
 }
 .booking-form { background: rgb(255 255 255 / 82%); border-radius: 24px; }
 .availability input, .availability select, .booking-form input, .booking-form select, .booking-form textarea {

@@ -41,3 +41,12 @@ Visual assessment: design 8, usability 8, creativity 7.5, content 7. Final layou
 Replaced the always-expanded hero form with an 88px glass teaser. Fine-pointer hover opens it; leaving closes it unless a field retains focus. Touch toggles the summary button. Keyboard focus reveals the form and Escape closes it while returning focus to the trigger. The disclosure exposes aria-expanded/aria-controls and hidden fields are inert. Reduced-motion mode disables the expansion transition. Mobile expands in flow without horizontal overflow.
 
 Verified on the production export in headless Chrome: compact initial height, hover opening and leaving, keyboard focus and Escape, mobile tap open/close, inert hidden fields and absence of browser exceptions. Viewed collapsed desktop/mobile and expanded desktop screenshots. Production build and TypeScript passed.
+
+Local motion refinement (5 December 2026): compact navigation (68px desktop / 60px mobile, 58px / 54px floating), rising hero and booking disclosure motion, a shared sliding Day/Overnight indicator, and staggered package entrance animations. A skippable two-second cabin-drawing intro runs once per browser session; reduced-motion visitors bypass it. These requested animations and the existing glass treatment intentionally follow the user's visual direction. Changes remain local: do not deploy to ChatGPT Sites or push Git until explicitly requested.
+
+Kind: place — Sri Lankan A-frame cabins.
+Taste Skill 2.5.1 polish preserves the user-directed glass cards, depth hero, floating navigation, compact hover booking card, slide controls, loading intro, and animated duration selector. These explicit design requests override the skill’s defaults against loaders, carousels, glass, and floating nav. Existing composition and brand are retained for this polish rather than applying a new random layout.
+
+Refinements: forest charcoal ink, neutral green surfaces, consistent 20px card corners, calmer gallery alignment, clearer section headings, 44px interaction heights, native keyboard Escape for the mobile menu, visible focus, image optimization, and a two-item responsive footer. Removed the visual attribution and back-to-top link at the owner’s explicit request; attribution remains in ASSETS.md.
+
+The owner authorized pushing this version to https://github.com/BinojCharuka/Caabana-.git. ChatGPT Sites deployment remains disabled.

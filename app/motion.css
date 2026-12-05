@@ -1,0 +1,63 @@
+:root { --ease-pop: cubic-bezier(.16,1,.3,1); --ease-fluid: cubic-bezier(.22,.8,.22,1); }
+.navbar { height: 68px; }
+.navbar .brand { font-size: 25px; gap: 7px; }
+.navbar .brand-mark { font-size: 32px; }
+.navbar nav { font-size: 13px; gap: 28px; }
+.navbar .nav-cta { min-height: 38px; padding: 10px 17px; }
+.navbar.floating { height: 58px; top: 12px; }
+.hero-image { opacity: 1; visibility: hidden; transition: none; animation: none; transform: scale(1.025); }
+.hero-image.previous { visibility: visible; z-index: 0; }
+.hero-image.active { visibility: visible; z-index: 1; animation: scene-rise 1000ms var(--ease-pop) both; }
+.depth-layer { animation: scene-rise 1000ms var(--ease-pop) both; }
+.hero-title { overflow: hidden; padding-bottom: 8px; }
+.hero-title h1 { animation: title-rise 850ms var(--ease-pop) both; }
+.hero-copy .hero-caption { animation: copy-rise 700ms var(--ease-pop) both; }
+@keyframes scene-rise {
+  from { transform: translateY(42px) scale(1.085); clip-path: inset(2% 2% 0 round 24px); }
+  to { transform: translateY(0) scale(1.025); clip-path: inset(0 round 0); }
+}
+@keyframes title-rise { from { transform: translateY(85px) scale(.94); } to { transform: translateY(0) scale(1); } }
+@keyframes copy-rise { from { transform: translateY(22px); } to { transform: translateY(0); } }
+/* The booking disclosure rises rather than fading in. */
+.availability-expand-region { transition: grid-template-rows 480ms var(--ease-pop), visibility 480ms; }
+.availability-form { opacity: 1; transform: translateY(18px) scale(.97); transform-origin: center bottom; transition: transform 480ms var(--ease-pop); }
+.is-open .availability-form { transform: translateY(0) scale(1); }
+/* One shared thumb travels between both choices. */
+.segmented { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 308px; max-width: 100%; gap: 0; padding: 5px; isolation: isolate; border-radius: 12px; }
+.segmented-indicator { position: absolute; z-index: -1; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 2); border-radius: 8px; background: var(--ink); transform: translateX(0); transition: transform 480ms cubic-bezier(.22,1.18,.36,1); }
+.segmented.is-night .segmented-indicator { transform: translateX(100%); }
+.segmented button, .segmented button.active { background: transparent; padding: 12px 14px; min-height: 44px; border-radius: 8px; transition: color 220ms ease, transform 220ms ease; }
+.segmented button:active { transform: scale(.96); }
+.segmented button.active { color: var(--white); }
+.segmented button:focus-visible { outline-offset: -3px; }
+.package-arrival { animation: package-rise 650ms var(--ease-pop) both; transform-origin: center bottom; }
+@keyframes package-rise { from { transform: translateY(32px) scale(.96); } to { transform: translateY(0) scale(1); } }
+/* A brief, skippable first-visit intro. No fabricated loading percentage. */
+.arrival-intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ink); color: var(--white); transition: transform 750ms cubic-bezier(.76,0,.24,1); }
+.arrival-intro.is-leaving { transform: translateY(-100%); pointer-events: none; }
+.arrival-emblem { width: 100px; height: 100px; margin-bottom: 25px; }
+.arrival-emblem svg { width: 100%; height: 100%; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.arrival-roof { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw-cabin 1000ms var(--ease-fluid) forwards; }
+.arrival-door { stroke-dasharray: 90; stroke-dashoffset: 90; animation: draw-cabin 650ms 350ms var(--ease-fluid) forwards; }
+@keyframes draw-cabin { to { stroke-dashoffset: 0; } }
+.arrival-name { font-size: clamp(46px,7vw,82px); font-weight: 600; letter-spacing: -.065em; line-height: 1; animation: title-rise 800ms var(--ease-pop) both; }
+.arrival-intro p { font-size: 14px; margin-top: 22px; color: var(--mist); }
+.arrival-line { height: 2px; width: 80px; background: var(--accent); margin-top: 35px; transform-origin: left; animation: arrival-line 1200ms var(--ease-fluid) both; }
+@keyframes arrival-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.arrival-skip { position: absolute; bottom: 40px; display: flex; gap: 12px; align-items: center; padding: 12px 18px; color: var(--white); background: transparent; font-size: 14px; }
+.site-arriving .hero-title h1, .site-arriving .hero-copy .hero-caption, .site-arriving .hero-image.active, .site-arriving .depth-layer { animation-play-state: paused; }
+@media (max-width:760px) {
+  .navbar { height: 60px; }
+  .navbar .brand { font-size: 23px; gap: 4px; }
+  .navbar .brand-mark { font-size: 29px; }
+  .navbar .nav-cta { font-size: 12px; min-height: 34px; padding: 8px 11px; }
+  .navbar.floating { height: 54px; top: 9px; }
+  .navbar nav { font-size: 16px; }
+  .segmented { width: 100%; max-width: 320px; }
+  .arrival-skip { bottom: 25px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .arrival-intro { display: none; }
+  .hero-image, .depth-layer, .hero-title h1, .hero-copy .hero-caption, .package-arrival, .site-ready .hero-title h1 { animation: none; }
+  .segmented-indicator, .segmented button, .availability-form, .availability-expand-region { transition: none; }
+}

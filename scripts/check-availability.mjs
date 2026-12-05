@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
-import { Browser, sleep } from '/Users/charu/.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs';
+import { homedir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+const skillRoot = process.env.TASTE_SKILL_ROOT || homedir() + '/.agents/skills/design-taste-frontend';
+const { Browser, sleep } = await import(pathToFileURL(skillRoot + '/scripts/lib/cdp.mjs'));
 const browser = await Browser.launch();
 try {
   const page = await browser.newPage({width:1440,height:900});
-  await page.goto('http://localhost:3000');
+  await page.goto('http://localhost:3000',{settleMs:2300});
   const state = () => page.eval(()=>({open:document.querySelector('.availability-toggle').getAttribute('aria-expanded'),height:document.querySelector('.availability').getBoundingClientRect().height,inert:document.querySelector('#availability-fields').inert,overflow:document.documentElement.scrollWidth>innerWidth}));
   const center = () => page.eval(()=>{const r=document.querySelector('.availability-toggle').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};});
   assert.equal((await state()).open,'false');
@@ -27,7 +30,7 @@ try {
   assert.equal((await state()).open,'false');
   assert.equal(await page.eval(()=>document.activeElement===document.querySelector('.availability-toggle')),true);
   await page.setViewport({width:390,height:844,mobile:true});
-  await page.goto('http://localhost:3000');
+  await page.goto('http://localhost:3000',{settleMs:2300});
   assert.equal((await state()).open,'false');
   const pos=await center();
   await page.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pos]});
