@@ -1,0 +1,92 @@
+/* Frosted surfaces requested for navigation, destination sections and cards. */
+:root {
+  --glass-light: rgb(255 255 255 / 72%);
+  --glass-edge: rgb(255 255 255 / 65%);
+  --glass-dark: rgb(37 41 67 / 76%);
+  --glass-shadow: 0 16px 45px rgb(37 41 67 / 9%), inset 0 1px 0 rgb(255 255 255 / 65%);
+}
+.navbar {
+  background: rgb(18 32 28 / 24%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+}
+.navbar.floating {
+  background: var(--glass-dark);
+  border: 1px solid rgb(255 255 255 / 25%);
+  box-shadow: 0 12px 40px rgb(15 25 28 / 18%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+.packages, .moments {
+  background: radial-gradient(ellipse at 5% 20%, rgb(51 164 250 / 12%), transparent 60%),
+    radial-gradient(ellipse at 95% 85%, rgb(227 255 59 / 13%), transparent 55%), #eef0f5;
+}
+.experience {
+  background: radial-gradient(ellipse at 90% 5%, rgb(51 164 250 / 16%), transparent 60%), var(--mist);
+}
+.availability, .cabin-card, .experience-copy, .booking-form, .moment-grid figure, .segmented {
+  background: var(--glass-light);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+.availability { background: rgb(255 255 255 / 76%); border-radius: 20px; }
+.cabin-card { padding: 16px; border-radius: 24px; }
+.cabin-photo { border-radius: 14px; }
+.cabin-card.chosen { border-color: rgb(37 41 67 / 30%); }
+.cabin-card .button { border-radius: 10px; }
+.experience-copy { padding: clamp(24px, 3vw, 44px); border-radius: 24px; }
+.experience { gap: 5vw; }
+.experience-copy h2 { font-size: clamp(34px, 3.5vw, 52px); }
+.moment-grid figure { padding: 12px; border-radius: 20px; }
+.moment-grid img { border-radius: 12px; }
+.moment-grid figcaption { padding: 0 6px 8px; }
+.photo-caption {
+  background: rgb(20 35 28 / 58%);
+  border: 1px solid rgb(255 255 255 / 28%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.booking {
+  background: linear-gradient(rgb(26 31 48 / 85%), rgb(26 31 48 / 85%)), url('/images/escape.png') center / cover;
+}
+.booking-form { background: rgb(255 255 255 / 82%); border-radius: 24px; }
+.availability input, .availability select, .booking-form input, .booking-form select, .booking-form textarea {
+  background: rgb(255 255 255 / 55%);
+  border-color: rgb(37 41 67 / 22%);
+  border-radius: 9px;
+}
+select option { background: var(--white); color: var(--ink); }
+@media (max-width: 1100px) {
+  .experience { gap: 28px; }
+  .experience-copy { padding: 24px; }
+  .experience-copy h2 { font-size: 34px; }
+}
+@media (max-width: 760px) {
+  .navbar nav.open {
+    background: rgb(37 41 67 / 95%);
+    border: 1px solid rgb(255 255 255 / 30%);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
+  }
+  .cabin-card { padding: 12px; border-radius: 20px; }
+  .cabin-info { padding: 20px 5px; }
+  .experience-copy { padding: 24px 20px; }
+  .experience-copy h2 { font-size: 34px; }
+  .moment-grid { gap: 18px 12px; }
+  .moment-grid figure { padding: 8px; border-radius: 16px; }
+  .moment-grid figcaption { padding: 0 3px 6px; }
+  .booking-form { padding: 23px; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar, .navbar.floating { background: var(--ink); }
+  .availability, .cabin-card, .experience-copy, .booking-form, .moment-grid figure, .segmented { background: #f5f6fa; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .navbar, .navbar.floating { background: var(--ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .availability, .cabin-card, .experience-copy, .booking-form, .moment-grid figure, .segmented { background: #f5f6fa; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.availability .quiet-note, .booking-form .form-note { color: var(--ink); }
+.availability-result a { color: #2333ae; }
+.booking-form input::placeholder, .booking-form textarea::placeholder { color: #505468; opacity: 1; }

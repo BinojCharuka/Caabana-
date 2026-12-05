@@ -1,0 +1,2605 @@
+{
+ "url": "http://localhost:3000",
+ "at": "2026-12-05T14:23:09.619Z",
+ "allow": [
+  "covered-text",
+  "numbering",
+  "text-shadow",
+  "glass",
+  "shadow",
+  "gradient",
+  "hairline",
+  "outlined-box",
+  "pill-nav"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.79
+   ],
+   "motion": {
+    "elements": 14,
+    "css": 13,
+    "transitions": 1,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 5069,
+     "screens": 5.6,
+     "words": 381,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 12,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero.png",
+      "escape.png",
+      "forest.jpg",
+      "coffee.jpg",
+      "hero.png",
+      "escape.png",
+      "hero.png",
+      "coffee.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "BLISS",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 331.2,
+     "vw": 23,
+     "font": "Victory Striker",
+     "weight": 400,
+     "tracking": -0.025,
+     "leading": 1,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 1,
+     "top": 115,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "BLISS",
+     "words": 1,
+     "lines": 1,
+     "size": 331.2,
+     "font": "Victory Striker"
+    },
+    "headings": [
+     {
+      "text": "Λ caabana .",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 40,
+      "vw": 2.8,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.042,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.1,
+      "top": 26,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "BLISS",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 331.2,
+      "vw": 23,
+      "font": "Victory Striker",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 115,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "A little closer to nowhere.",
+      "words": 5,
+      "chars": 27,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.039,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.3,
+      "top": 569,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Find your kind of away.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 60.5,
+      "vw": 4.2,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.043,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.24,
+      "top": 1038,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bliss",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 66,
+      "vw": 4.6,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 1498,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Escape",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 66,
+      "vw": 4.6,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 1498,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Little things. Lovely memories.",
+      "words": 4,
+      "chars": 31,
+      "lines": 2,
+      "size": 50.4,
+      "vw": 3.5,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.36,
+      "top": 2077,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bliss",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 60,
+      "vw": 4.2,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 2554,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "No plans. Just moments.",
+      "words": 4,
+      "chars": 23,
+      "lines": 2,
+      "size": 60.5,
+      "vw": 4.2,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.043,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 2914,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your out-of-office starts here.",
+      "words": 4,
+      "chars": 31,
+      "lines": 2,
+      "size": 57.6,
+      "vw": 4,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.045,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 4012,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "LKR 22,500",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.033,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.1,
+      "top": 4283,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Λ caabana.",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 40,
+      "vw": 2.8,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.042,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.1,
+      "top": 4597,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "caabana.",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 295.2,
+      "vw": 20.5,
+      "font": "After",
+      "weight": 600,
+      "tracking": -0.07,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 4699,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 13,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "After",
+       "share": 1,
+       "mono": false
+      },
+      {
+       "family": "Victory Striker",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      16,
+      18,
+      20,
+      23,
+      25,
+      27,
+      30,
+      40,
+      43,
+      50,
+      58,
+      60,
+      61,
+      66,
+      295,
+      331
+     ],
+     "sizeCount": 18,
+     "notLoaded": [],
+     "body": {
+      "font": "After",
+      "size": 16,
+      "leading": 1.65,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 54,
+     "max": {
+      "size": 331.2,
+      "vw": 23,
+      "font": "Victory Striker",
+      "text": "BLISS"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.12,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 13,
+      "top": 771
+     },
+     {
+      "text": "02",
+      "size": 13,
+      "top": 771
+     },
+     {
+      "text": "03",
+      "size": 13,
+      "top": 771
+     },
+     {
+      "text": "04",
+      "size": 13,
+      "top": 771
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#15281e",
+       "top": 0,
+       "hsl": {
+        "h": 148,
+        "s": 0.31,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#eef0f5",
+       "top": 900,
+       "hsl": {
+        "h": 223,
+        "s": 0.26,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#dee0ed",
+       "top": 1898,
+       "hsl": {
+        "h": 232,
+        "s": 0.29,
+        "l": 0.9
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#252943",
+       "share": 0.64
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.19
+      },
+      {
+       "color": "#626373",
+       "share": 0.09
+      },
+      {
+       "color": "#dee0ed",
+       "share": 0.05
+      },
+      {
+       "color": "#565968",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#e3ff3b",
+      "hsl": {
+       "h": 69,
+       "s": 1,
+       "l": 0.62
+      },
+      "fg": "#252943"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 3,
+     "radius": 6,
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to packages",
+      "Plan your escape",
+      "Check availability"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 9,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "form.availability → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "div.segmented → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "article.cabin-card.reveal → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "article.cabin-card.reveal → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px "
+     ],
+     "gradients": 4,
+     "scrims": 1,
+     "gradientSamples": [
+      "section#packages.packages.section → radial-gradient(at 5% 20%, rgba(51, 164, 250, 0.12), rgba(0, 0, 0, 0) 60%), radial-gradient(at 95% 85%, rgba(2",
+      "section#experience.experience.section → radial-gradient(at 90% 5%, rgba(51, 164, 250, 0.16), rgba(0, 0, 0, 0) 60%), none",
+      "section#moments.moments.section → radial-gradient(at 5% 20%, rgba(51, 164, 250, 0.12), rgba(0, 0, 0, 0) 60%), radial-gradient(at 95% 85%, rgba(2",
+      "section#booking.booking.section → linear-gradient(rgba(26, 31, 48, 0.85), rgba(26, 31, 48, 0.85)), url(\"http://localhost:3000/images/escape.png\""
+     ],
+     "gradientText": 0,
+     "hairlines": 1,
+     "hairlineSamples": [
+      "header.navbar 1439px"
+     ],
+     "outlinedBoxes": 8,
+     "dashed": 0,
+     "blurred": 12,
+     "roundedBoxes": 8,
+     "boxRadius": 20,
+     "squareMedia": 6,
+     "roundedMedia": 6,
+     "mediaRadius": 12,
+     "textShadow": 1,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 92,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 5069,
+    "margins": {
+     "left": 72,
+     "right": 72
+    },
+    "sections": [
+     {
+      "sel": "section#home.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 900,
+      "words": 62,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "BLISS",
+       "size": 331,
+       "tag": "h1"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#packages.packages.section",
+      "tag": "section",
+      "top": 900,
+      "height": 998,
+      "words": 82,
+      "media": 2,
+      "middle": 66,
+      "heading": {
+       "text": "Find your kind",
+       "size": 60,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#experience.experience.section",
+      "tag": "section",
+      "top": 1898,
+      "height": 882,
+      "words": 73,
+      "media": 1,
+      "middle": 116,
+      "heading": {
+       "text": "Little things.",
+       "size": 50,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 224,
+      "textLeft": 104,
+      "textRight": 224,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#moments.moments.section",
+      "tag": "section",
+      "top": 2779,
+      "height": 924,
+      "words": 38,
+      "media": 3,
+      "middle": 50,
+      "heading": {
+       "text": "No plans.",
+       "size": 60,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#booking.booking.section",
+      "tag": "section",
+      "top": 3703,
+      "height": 829,
+      "words": 60,
+      "media": 1,
+      "middle": 358,
+      "heading": {
+       "text": "Your out-of-office",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 106,
+      "textLeft": 72,
+      "textRight": 134,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 4532,
+      "height": 538,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "caabana.",
+       "size": 295,
+       "tag": "div"
+      },
+      "left": 85,
+      "right": 72,
+      "textLeft": 85,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "BLISS",
+      "size": 331,
+      "top": 115,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 72,
+      "n": 7
+     },
+     {
+      "x": 843,
+      "n": 4
+     },
+     {
+      "x": 800,
+      "n": 3
+     },
+     {
+      "x": 819,
+      "n": 2
+     },
+     {
+      "x": 89,
+      "n": 1
+     },
+     {
+      "x": 133,
+      "n": 1
+     },
+     {
+      "x": 753,
+      "n": 1
+     },
+     {
+      "x": 1056,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 20,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    1,
+    1,
+    1,
+    1,
+    0.79
+   ],
+   "motion": {
+    "elements": 14,
+    "css": 13,
+    "transitions": 1,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 5115,
+     "screens": 5,
+     "words": 379,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 12,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero.png",
+      "escape.png",
+      "forest.jpg",
+      "coffee.jpg",
+      "hero.png",
+      "escape.png",
+      "hero.png",
+      "coffee.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "BLISS",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 176.6,
+     "vw": 23,
+     "font": "Victory Striker",
+     "weight": 400,
+     "tracking": -0.025,
+     "leading": 1,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 1,
+     "top": 115,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "BLISS",
+     "words": 1,
+     "lines": 1,
+     "size": 176.6,
+     "font": "Victory Striker"
+    },
+    "headings": [
+     {
+      "text": "Λ caabana .",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 40,
+      "vw": 5.2,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.042,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 26,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "BLISS",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 176.6,
+      "vw": 23,
+      "font": "Victory Striker",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 115,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "A little closer to nowhere.",
+      "words": 5,
+      "chars": 27,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 703,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Find your kind of away.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 36,
+      "vw": 4.7,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.072,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 1213,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bliss",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 66,
+      "vw": 8.6,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.16,
+      "top": 1552,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Escape",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 66,
+      "vw": 8.6,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.26,
+      "top": 1552,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Little things. Lovely memories.",
+      "words": 4,
+      "chars": 31,
+      "lines": 2,
+      "size": 34,
+      "vw": 4.4,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.076,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.37,
+      "top": 2160,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bliss",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 60,
+      "vw": 7.8,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 2661,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "No plans. Just moments.",
+      "words": 4,
+      "chars": 23,
+      "lines": 2,
+      "size": 36,
+      "vw": 4.7,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.072,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 3076,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Plan your escape",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 27,
+      "vw": 3.5,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.037,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 3983,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Your out-of-office starts here.",
+      "words": 4,
+      "chars": 31,
+      "lines": 2,
+      "size": 34,
+      "vw": 4.4,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.076,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 4158,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "LKR 22,500",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.033,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 4381,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Λ caabana.",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 40,
+      "vw": 5.2,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.042,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 4729,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "caabana.",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 157.4,
+      "vw": 20.5,
+      "font": "After",
+      "weight": 600,
+      "tracking": -0.07,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 4862,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "After",
+       "share": 1,
+       "mono": false
+      },
+      {
+       "family": "Victory Striker",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      16,
+      18,
+      20,
+      23,
+      25,
+      27,
+      30,
+      34,
+      36,
+      40,
+      60,
+      66,
+      157,
+      177
+     ],
+     "sizeCount": 16,
+     "notLoaded": [],
+     "body": {
+      "font": "After",
+      "size": 16,
+      "leading": 1.65,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 176.6,
+      "vw": 23,
+      "font": "Victory Striker",
+      "text": "BLISS"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.12,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 13,
+      "top": 895
+     },
+     {
+      "text": "02",
+      "size": 13,
+      "top": 895
+     },
+     {
+      "text": "03",
+      "size": 13,
+      "top": 895
+     },
+     {
+      "text": "04",
+      "size": 13,
+      "top": 895
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#15281e",
+       "top": 0,
+       "hsl": {
+        "h": 148,
+        "s": 0.31,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#eef0f5",
+       "top": 1024,
+       "hsl": {
+        "h": 223,
+        "s": 0.26,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#dee0ed",
+       "top": 2000,
+       "hsl": {
+        "h": 232,
+        "s": 0.29,
+        "l": 0.9
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#252943",
+       "share": 0.64
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.19
+      },
+      {
+       "color": "#626373",
+       "share": 0.09
+      },
+      {
+       "color": "#dee0ed",
+       "share": 0.05
+      },
+      {
+       "color": "#565968",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#e3ff3b",
+      "hsl": {
+       "h": 69,
+       "s": 1,
+       "l": 0.62
+      },
+      "fg": "#252943"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 3,
+     "radius": 6,
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to packages",
+      "Plan your escape",
+      "Check availability"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 9,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "form.availability → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "div.segmented → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "article.cabin-card.reveal → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "article.cabin-card.reveal → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px "
+     ],
+     "gradients": 4,
+     "scrims": 1,
+     "gradientSamples": [
+      "section#packages.packages.section → radial-gradient(at 5% 20%, rgba(51, 164, 250, 0.12), rgba(0, 0, 0, 0) 60%), radial-gradient(at 95% 85%, rgba(2",
+      "section#experience.experience.section → radial-gradient(at 90% 5%, rgba(51, 164, 250, 0.16), rgba(0, 0, 0, 0) 60%), none",
+      "section#moments.moments.section → radial-gradient(at 5% 20%, rgba(51, 164, 250, 0.12), rgba(0, 0, 0, 0) 60%), radial-gradient(at 95% 85%, rgba(2",
+      "section#booking.booking.section → linear-gradient(rgba(26, 31, 48, 0.85), rgba(26, 31, 48, 0.85)), url(\"http://localhost:3000/images/escape.png\""
+     ],
+     "gradientText": 0,
+     "hairlines": 1,
+     "hairlineSamples": [
+      "header.navbar 768px"
+     ],
+     "outlinedBoxes": 8,
+     "dashed": 0,
+     "blurred": 12,
+     "roundedBoxes": 8,
+     "boxRadius": 20,
+     "squareMedia": 6,
+     "roundedMedia": 4,
+     "mediaRadius": 14,
+     "textShadow": 1,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 92,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 5115,
+    "margins": {
+     "left": 38,
+     "right": 38
+    },
+    "sections": [
+     {
+      "sel": "section#home.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 1024,
+      "words": 62,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "BLISS",
+       "size": 177,
+       "tag": "h1"
+      },
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#packages.packages.section",
+      "tag": "section",
+      "top": 1024,
+      "height": 976,
+      "words": 82,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Find your kind",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#experience.experience.section",
+      "tag": "section",
+      "top": 2000,
+      "height": 941,
+      "words": 73,
+      "media": 1,
+      "middle": 53,
+      "heading": {
+       "text": "Little things.",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 67,
+      "textLeft": 70,
+      "textRight": 67,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#moments.moments.section",
+      "tag": "section",
+      "top": 2941,
+      "height": 873,
+      "words": 38,
+      "media": 3,
+      "middle": 32,
+      "heading": {
+       "text": "No plans.",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#booking.booking.section",
+      "tag": "section",
+      "top": 3814,
+      "height": 850,
+      "words": 60,
+      "media": 1,
+      "middle": 179,
+      "heading": {
+       "text": "Your out-of-office",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 72,
+      "textLeft": 38,
+      "textRight": 78,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 4664,
+      "height": 451,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "caabana.",
+       "size": 157,
+       "tag": "div"
+      },
+      "left": 52,
+      "right": 38,
+      "textLeft": 52,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "BLISS",
+      "size": 177,
+      "top": 115,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 38,
+      "n": 7
+     },
+     {
+      "x": 417,
+      "n": 4
+     },
+     {
+      "x": 466,
+      "n": 4
+     },
+     {
+      "x": 437,
+      "n": 2
+     },
+     {
+      "x": 55,
+      "n": 1
+     },
+     {
+      "x": 100,
+      "n": 1
+     },
+     {
+      "x": 485,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 20,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.76
+   ],
+   "motion": {
+    "elements": 15,
+    "css": 13,
+    "transitions": 2,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 6591,
+     "screens": 7.8,
+     "words": 367,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 11,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero.png",
+      "escape.png",
+      "forest.jpg",
+      "coffee.jpg",
+      "hero.png",
+      "escape.png",
+      "hero.png",
+      "coffee.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "ESCAPE",
+     "words": 1,
+     "chars": 6,
+     "lines": 1,
+     "size": 105.3,
+     "vw": 27,
+     "font": "Victory Striker",
+     "weight": 400,
+     "tracking": -0.04,
+     "leading": 1.15,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 1,
+     "top": 90,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "ESCAPE",
+     "words": 1,
+     "lines": 1,
+     "size": 105.3,
+     "font": "Victory Striker"
+    },
+    "headings": [
+     {
+      "text": "Λ caabana .",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 22,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "ESCAPE",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 105.3,
+      "vw": 27,
+      "font": "Victory Striker",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.15,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 90,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Stay for the slow mornings.",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.053,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 370,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "A date with nature.",
+      "words": 4,
+      "chars": 19,
+      "lines": 1,
+      "size": 25,
+      "vw": 6.4,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.036,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 673,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Find your kind of away.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 36,
+      "vw": 9.2,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.042,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 1165,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bliss",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 56,
+      "vw": 14.4,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.054,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 1676,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Escape",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 56,
+      "vw": 14.4,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.054,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 2259,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Bliss",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 60,
+      "vw": 15.4,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.29,
+      "top": 3006,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Little things. Lovely memories.",
+      "words": 4,
+      "chars": 31,
+      "lines": 2,
+      "size": 34,
+      "vw": 8.7,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.044,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 3193,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "No plans. Just moments.",
+      "words": 4,
+      "chars": 23,
+      "lines": 2,
+      "size": 36,
+      "vw": 9.2,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.042,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 3966,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your out-of-office starts here.",
+      "words": 4,
+      "chars": 31,
+      "lines": 2,
+      "size": 39,
+      "vw": 10,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.038,
+      "leading": 1.03,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 5069,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "LKR 22,500",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.033,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 5276,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Plan your escape",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 25,
+      "vw": 6.4,
+      "font": "After",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 5395,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Λ caabana.",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.7,
+      "font": "After",
+      "weight": 400,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 6199,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "caabana.",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 81.9,
+      "vw": 21,
+      "font": "After",
+      "weight": 600,
+      "tracking": -0.07,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 6378,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 15,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "After",
+       "share": 1,
+       "mono": false
+      },
+      {
+       "family": "Victory Striker",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      21,
+      25,
+      32,
+      34,
+      36,
+      39,
+      56,
+      60,
+      82,
+      105
+     ],
+     "sizeCount": 15,
+     "notLoaded": [],
+     "body": {
+      "font": "After",
+      "size": 16,
+      "leading": 1.65,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 38,
+     "max": {
+      "size": 105.3,
+      "vw": 27,
+      "font": "Victory Striker",
+      "text": "ESCAPE"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.13,
+     "smallText": 1
+    },
+    "eyebrows": [],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 13,
+      "top": 574
+     },
+     {
+      "text": "02",
+      "size": 13,
+      "top": 574
+     },
+     {
+      "text": "03",
+      "size": 13,
+      "top": 574
+     },
+     {
+      "text": "04",
+      "size": 13,
+      "top": 574
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#15281e",
+       "top": 0,
+       "hsl": {
+        "h": 148,
+        "s": 0.31,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#eef0f5",
+       "top": 1088,
+       "hsl": {
+        "h": 223,
+        "s": 0.26,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#dee0ed",
+       "top": 2643,
+       "hsl": {
+        "h": 232,
+        "s": 0.29,
+        "l": 0.9
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#252943",
+       "share": 0.67
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.16
+      },
+      {
+       "color": "#626373",
+       "share": 0.1
+      },
+      {
+       "color": "#dee0ed",
+       "share": 0.05
+      },
+      {
+       "color": "#565968",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#e3ff3b",
+      "hsl": {
+       "h": 69,
+       "s": 1,
+       "l": 0.62
+      },
+      "fg": "#252943"
+     },
+     "lowContrast": [
+      {
+       "text": "Find a little time for yourself.",
+       "ratio": 1.1,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#252943",
+       "bg": "#15281e"
+      },
+      {
+       "text": "Your cabin",
+       "ratio": 1.1,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#252943",
+       "bg": "#15281e"
+      },
+      {
+       "text": "Arrival date",
+       "ratio": 1.1,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#252943",
+       "bg": "#15281e"
+      },
+      {
+       "text": "Your stay",
+       "ratio": 1.1,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#252943",
+       "bg": "#15281e"
+      },
+      {
+       "text": "A little escape, just for you.",
+       "ratio": 2.2,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#565968",
+       "bg": "#15281e"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 2,
+     "radius": 6,
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to packages",
+      "Plan your escape"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 9,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "form.availability → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "div.segmented → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "article.cabin-card.reveal → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px ",
+      "article.cabin-card.reveal → rgba(37, 41, 67, 0.09) 0px 16px 45px 0px, rgba(255, 255, 255, 0.65) 0px 1px 0px "
+     ],
+     "gradients": 4,
+     "scrims": 1,
+     "gradientSamples": [
+      "section#packages.packages.section → radial-gradient(at 5% 20%, rgba(51, 164, 250, 0.12), rgba(0, 0, 0, 0) 60%), radial-gradient(at 95% 85%, rgba(2",
+      "section#experience.experience.section → radial-gradient(at 90% 5%, rgba(51, 164, 250, 0.16), rgba(0, 0, 0, 0) 60%), none",
+      "section#moments.moments.section → radial-gradient(at 5% 20%, rgba(51, 164, 250, 0.12), rgba(0, 0, 0, 0) 60%), radial-gradient(at 95% 85%, rgba(2",
+      "section#booking.booking.section → linear-gradient(rgba(26, 31, 48, 0.85), rgba(26, 31, 48, 0.85)), url(\"http://localhost:3000/images/escape.png\""
+     ],
+     "gradientText": 0,
+     "hairlines": 1,
+     "hairlineSamples": [
+      "header.navbar 390px"
+     ],
+     "outlinedBoxes": 8,
+     "dashed": 0,
+     "blurred": 12,
+     "roundedBoxes": 8,
+     "boxRadius": 20,
+     "squareMedia": 5,
+     "roundedMedia": 4,
+     "mediaRadius": 14,
+     "textShadow": 1,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.82
+     },
+     {
+      "type": "img",
+      "ratio": 0.82
+     },
+     {
+      "type": "img",
+      "ratio": 0.82
+     },
+     {
+      "type": "img",
+      "ratio": 0.82
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 78,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 6591,
+    "margins": {
+     "left": 22,
+     "right": 31
+    },
+    "sections": [
+     {
+      "sel": "section#home.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 1088,
+      "words": 56,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "ESCAPE",
+       "size": 105,
+       "tag": "h1"
+      },
+      "left": 22,
+      "right": 44,
+      "textLeft": 22,
+      "textRight": 44,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.section-head.reveal",
+      "tag": "div",
+      "top": 1165,
+      "height": 225,
+      "words": 24,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Find your kind",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 77,
+      "textLeft": 22,
+      "textRight": 77,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.cabin-grid",
+      "tag": "div",
+      "top": 1397,
+      "height": 1127,
+      "words": 43,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Bliss",
+       "size": 56,
+       "tag": "span"
+      },
+      "left": 35,
+      "right": 35,
+      "textLeft": 40,
+      "textRight": 108,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#experience.experience.section",
+      "tag": "section",
+      "top": 2643,
+      "height": 1246,
+      "words": 73,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Bliss",
+       "size": 60,
+       "tag": "span"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 43,
+      "textRight": 51,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#moments.moments.section",
+      "tag": "section",
+      "top": 3889,
+      "height": 1039,
+      "words": 38,
+      "media": 3,
+      "middle": 0,
+      "heading": {
+       "text": "No plans.",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 31,
+      "textLeft": 22,
+      "textRight": 46,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#booking.booking.section",
+      "tag": "section",
+      "top": 4928,
+      "height": 1226,
+      "words": 60,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Your out-of-office",
+       "size": 39,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 46,
+      "textLeft": 22,
+      "textRight": 58,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 6154,
+      "height": 437,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "caabana.",
+       "size": 82,
+       "tag": "div"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "ESCAPE",
+      "size": 105,
+      "top": 90,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 22,
+      "n": 7
+     },
+     {
+      "x": 40,
+      "n": 7
+     },
+     {
+      "x": 79,
+      "n": 5
+     },
+     {
+      "x": 101,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 20,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "18 different font sizes (13, 14, 16, 18, 20, 23, 25, 27, 30, 40, 43, 50, 58, 60, 61, 66, 295, 331).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Little motion: 14 element(s) moved while the page loaded and scrolled.",
+   "fix": "Give every section an entrance for its parts (not one fade of the whole block) and add one moving picture: a looping clip or a slow move on a photograph."
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "width": 390,
+   "message": "Unreadable text: \"Find a little time for yourself.\" 1.1:1 (#252943 on #15281e); \"Your cabin\" 1.1:1 (#252943 on #15281e); \"Arrival date\" 1.1:1 (#252943 on #15281e); \"Your stay\" 1.1:1 (#252943 on #15281e)",
+   "fix": "Raise contrast to at least 4.5:1 for text, 3:1 for large display."
+  },
+  {
+   "level": "WARN",
+   "id": "small-text",
+   "width": 390,
+   "message": "1 text block(s) under 13px.",
+   "fix": "Nothing meant to be read goes below 13px."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/charu/Documents/My Designs/Caabana/.taste-skill/glass/desktop-fold.jpg",
+   "pages": [
+    "/Users/charu/Documents/My Designs/Caabana/.taste-skill/glass/desktop-page-01.jpg",
+    "/Users/charu/Documents/My Designs/Caabana/.taste-skill/glass/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/charu/Documents/My Designs/Caabana/.taste-skill/glass/tablet-fold.jpg",
+   "pages": [
+    "/Users/charu/Documents/My Designs/Caabana/.taste-skill/glass/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/charu/Documents/My Designs/Caabana/.taste-skill/glass/mobile-fold.jpg",
+   "pages": [
+    "/Users/charu/Documents/My Designs/Caabana/.taste-skill/glass/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
