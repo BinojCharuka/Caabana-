@@ -90,3 +90,39 @@ select option { background: var(--white); color: var(--ink); }
 .availability .quiet-note, .booking-form .form-note { color: var(--ink); }
 .availability-result a { color: #2333ae; }
 .booking-form input::placeholder, .booking-form textarea::placeholder { color: #505468; opacity: 1; }
+
+/* Compact booking teaser; expands upward on desktop and in flow on touch. */
+.availability.availability-expandable { padding: 0; width: 340px; overflow: hidden; }
+.availability-toggle {
+  width: 100%; display: flex; align-items: center; gap: 14px;
+  padding: 20px; text-align: left; color: var(--ink); background: transparent;
+  min-height: 88px;
+}
+.availability-toggle-icon {
+  display: grid; place-items: center; flex: 0 0 42px; height: 42px;
+  background: rgb(255 255 255 / 50%); border-radius: 13px;
+}
+.availability-toggle strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: -.4px; }
+.availability-toggle small { display: block; font-size: 13px; margin-top: 6px; }
+.availability-chevron { margin-left: auto; flex-shrink: 0; transition: transform 280ms ease; }
+.is-open .availability-chevron { transform: rotate(90deg); }
+.availability-toggle:hover { background: rgb(255 255 255 / 12%); }
+.availability-toggle:focus-visible { outline-offset: -5px; border-radius: 19px; }
+.availability-expand-region { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 320ms ease, visibility 320ms; }
+.availability-expand-inner { min-height: 0; overflow: hidden; }
+.is-open .availability-expand-region { grid-template-rows: 1fr; visibility: visible; }
+.availability-form { padding: 0 25px 25px; opacity: 0; transform: translateY(8px); transition: opacity 220ms ease, transform 280ms ease; }
+.is-open .availability-form { opacity: 1; transform: none; }
+.availability-form h2 { font-size: 23px; }
+.availability-form > p { font-size: 13px; margin: 8px 0 20px; }
+.availability-form > .form-pair { margin: 15px 0 19px; }
+@media (max-width: 1100px) { .availability.availability-expandable { width: 310px; } }
+@media (max-width: 760px) {
+  .availability.availability-expandable { width: 100%; }
+  .availability-toggle { padding: 18px; }
+  .availability-form { padding: 0 22px 24px; }
+  .hero { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .availability-expand-region, .availability-form, .availability-chevron { transition: none; }
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight, Menu, X, Coffee, Utensils, Sun, Moon, TreePine, Users, BedDouble, CalendarDays, Check, Download, Pause, Play } from 'lucide-react';
 
 const cabins = {
@@ -22,6 +22,8 @@ export default function Home() {
   const [cabin,setCabin] = useState<Cabin>('Bliss'), [period,setPeriod] = useState<'day'|'night'>('night');
   const [date,setDate] = useState(''), [guests,setGuests] = useState('2'), [availability,setAvailability] = useState(false), [saved,setSaved] = useState(false);
   const [minimum,setMinimum] = useState('');
+  const [availabilityOpen, setAvailabilityOpen] = useState(false);
+  const availabilityToggle = useRef<HTMLButtonElement>(null);
   useEffect(()=>{setMinimum(today()); const fn=()=>setScrolled(window.scrollY>60); fn(); window.addEventListener('scroll',fn,{passive:true}); return ()=>window.removeEventListener('scroll',fn);},[]);
   useEffect(()=>{ if(paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const timer=setInterval(()=>setSlide(s=>(s+1+Math.floor(Math.random()*(slides.length-1)))%slides.length),6500);return ()=>clearInterval(timer); },[paused]);
   useEffect(()=>{const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12}); document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));return ()=>observer.disconnect();},[]);
@@ -44,13 +46,29 @@ export default function Home() {
       <div className="hero-bottom">
         <div className="hero-copy"><h2>{slides[slide].caption}</h2><p>Private A-frame cabin stays in Sri Lanka.<br/>Two cabins. A slower pace.</p><a href="#packages" className="hero-link">Find your kind of escape <ArrowDown size={17}/></a>
         <div className="slide-controls"><button aria-label="Previous slide" onClick={()=>setSlide((slide+3)%4)}><ChevronLeft size={18}/></button>{slides.map((s,i)=><button key={i} className={i===slide?'selected':''} aria-label={`Slide ${i+1}: ${s.name}`} aria-pressed={i===slide} onClick={()=>setSlide(i)}>{String(i+1).padStart(2,'0')}</button>)}<button aria-label="Next slide" onClick={()=>setSlide((slide+1)%4)}><ChevronRight size={18}/></button><button aria-label={paused?'Play slideshow':'Pause slideshow'} onClick={()=>setPaused(!paused)}>{paused?<Play size={14}/>:<Pause size={14}/>}</button></div></div>
-        <form className="availability" onSubmit={e=>{e.preventDefault();const selectedDate=String(new FormData(e.currentTarget).get("arrival") || "");if(!selectedDate)return;setDate(selectedDate);setAvailability(true);}}>
+        <div className={`availability availability-expandable ${availabilityOpen ? 'is-open' : ''}`}
+          onPointerEnter={e=>{if(e.pointerType==='mouse')setAvailabilityOpen(true);}}
+          onPointerLeave={e=>{if(e.pointerType==='mouse' && !e.currentTarget.contains(document.activeElement))setAvailabilityOpen(false);}}
+          onFocusCapture={e=>{if(e.target.matches(':focus-visible'))setAvailabilityOpen(true);}}
+          onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node) && !e.currentTarget.matches(':hover'))setAvailabilityOpen(false);}}
+          onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();availabilityToggle.current?.focus();setAvailabilityOpen(false);}}}>
+          <button ref={availabilityToggle} type="button" className="availability-toggle" aria-expanded={availabilityOpen} aria-controls="availability-fields" onClick={()=>setAvailabilityOpen(open=>!open)}>
+            <span className="availability-toggle-icon"><CalendarDays size={22}/></span>
+            <span><strong>Plan a little escape</strong><small>{cabin} · {period==='day'?'Day retreat':'Overnight'}</small></span>
+            <ChevronRight className="availability-chevron" size={20}/>
+          </button>
+          <div id="availability-fields" className="availability-expand-region" inert={!availabilityOpen}>
+          <div className="availability-expand-inner">
+          <form className="availability-form" onSubmit={e=>{e.preventDefault();const selectedDate=String(new FormData(e.currentTarget).get("arrival") || "");if(!selectedDate)return;setDate(selectedDate);setAvailability(true);}}>
           <div className="availability-heading"><h2>A date with nature.</h2><TreePine size={22}/></div><p>Find a little time for yourself.</p>
           <label>Your cabin<select value={cabin} onChange={e=>choose(e.target.value as Cabin)}><option>Bliss</option><option>Escape</option></select></label>
           <div className="form-pair"><label>Arrival date<input aria-label="Arrival date" name="arrival" type="date" value={date} required min={minimum} onInput={e=>setDate(e.currentTarget.value)} onChange={e=>{setDate(e.target.value);setAvailability(false);}}/></label><label>Your stay<select value={period} onChange={e=>{setPeriod(e.target.value as 'day'|'night');setAvailability(false);}}><option value="night">Overnight</option><option value="day">Day retreat</option></select></label></div>
           <button className="button primary" type="submit">Check availability <CalendarDays size={17}/></button>
           {availability?<div className="availability-result" role="status">Your {cabin} {period==='day'?'day retreat':'overnight stay'} on {date} is ready to enquire about. Live availability needs host confirmation. <a href="#booking">Continue to enquiry</a></div>:<span className="quiet-note">A little escape, just for you.</span>}
         </form>
+          </div>
+          </div>
+        </div>
       </div>
       <div className="hero-foot"><span>Made for doing a little less.</span><span>Sri Lanka · Naturally yours</span></div>
     </section>

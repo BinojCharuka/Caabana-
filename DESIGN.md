@@ -36,3 +36,8 @@ User explicitly requested glassmorphism on the navbar and cards, overriding the 
 Screenshots viewed at 1440, 768 and 390px. The contrast probe incorrectly skips the 76%-white availability surface on mobile and reports navy text against the underlying dark hero. The actual darkest possible composited panel is #c2c2c2 (white at 76% over black); navy #252943 text remains readable. Supporting form copy was strengthened to navy. Build/TypeScript pass. Existing content/selection behavior is unchanged.
 
 Visual assessment: design 8, usability 8, creativity 7.5, content 7. Final layout preserves the cabin imagery, with frosted panels distinguishing controls and supporting sections. Remaining limitations are the previously documented sample property content and absent live booking integration.
+
+## Compact availability card
+Replaced the always-expanded hero form with an 88px glass teaser. Fine-pointer hover opens it; leaving closes it unless a field retains focus. Touch toggles the summary button. Keyboard focus reveals the form and Escape closes it while returning focus to the trigger. The disclosure exposes aria-expanded/aria-controls and hidden fields are inert. Reduced-motion mode disables the expansion transition. Mobile expands in flow without horizontal overflow.
+
+Verified on the production export in headless Chrome: compact initial height, hover opening and leaving, keyboard focus and Escape, mobile tap open/close, inert hidden fields and absence of browser exceptions. Viewed collapsed desktop/mobile and expanded desktop screenshots. Production build and TypeScript passed.
