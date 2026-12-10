@@ -21,7 +21,6 @@ interface BookingRow {
   remaining_balance_lkr: number;
   booking_status: string;
   payment_status: string;
-  source: string;
 }
 
 const lkr = (n: number) => `LKR ${new Intl.NumberFormat('en-LK').format(n)}`;
@@ -31,6 +30,21 @@ function statusClass(status: string) {
   if (s === 'confirmed' || s === 'paid') return 'status-confirmed';
   if (s === 'pending_payment' || s === 'partial') return 'status-pending';
   return 'status-cancelled';
+}
+
+function bookingStatusText(status: string) {
+  if (status === 'PENDING_PAYMENT') return 'Waiting deposit';
+  if (status === 'CONFIRMED') return 'Confirmed';
+  if (status === 'CANCELLED') return 'Cancelled';
+  if (status === 'EXPIRED') return 'Expired';
+  return status;
+}
+
+function paymentStatusText(status: string) {
+  if (status === 'PAID') return 'Paid';
+  if (status === 'PARTIAL') return 'Part paid';
+  if (status === 'UNPAID') return 'Unpaid';
+  return status;
 }
 
 export default function BookingsClient({
@@ -77,20 +91,20 @@ export default function BookingsClient({
     <AdminShell
       username={username}
       csrfToken={csrfToken}
-      title="Bookings & Payment Verification"
-      subtitle="Track requests, manage deposit requirements, verify bank slips, and confirm stays."
+      title="Bookings"
+      subtitle="Verify guest bank slips, record payments, and confirm stays."
       actions={
         <Link href="/admin/calendar" className="admin-btn admin-btn-primary">
-          New Booking in Calendar
+          Add Booking
         </Link>
       }
     >
-      <section className="admin-card" style={{ marginBottom: 18 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
+      <section className="admin-card" style={{ marginBottom: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {[
               ['ALL', 'All'],
-              ['PENDING_PAYMENT', 'Pending'],
+              ['PENDING_PAYMENT', 'Waiting deposit'],
               ['CONFIRMED', 'Confirmed'],
               ['CANCELLED', 'Cancelled'],
               ['EXPIRED', 'Expired'],
@@ -99,6 +113,7 @@ export default function BookingsClient({
                 key={val}
                 type="button"
                 className={`admin-btn ${status === val ? 'admin-btn-dark' : 'admin-btn-secondary'}`}
+                style={{ minHeight: 38, padding: '6px 12px' }}
                 onClick={() => setStatus(val)}
               >
                 {label}
@@ -111,23 +126,24 @@ export default function BookingsClient({
               e.preventDefault();
               void loadBookings();
             }}
-            style={{ display: 'flex', gap: 8, minWidth: 260 }}
+            style={{ display: 'flex', gap: 8, minWidth: 250 }}
           >
             <input
               type="search"
-              aria-label="Search booking reference, name or phone"
-              placeholder="Search KBN-…, name, phone"
+              aria-label="Search booking code, name or phone"
+              placeholder="Search KBN code, name, phone"
               value={queryText}
               onChange={(e) => setQueryText(e.target.value)}
               style={{
-                minHeight: 44,
+                minHeight: 40,
                 padding: '8px 12px',
-                borderRadius: 10,
+                borderRadius: 8,
                 border: '1px solid rgb(36 51 47 / 20%)',
                 flex: 1,
+                fontSize: 13,
               }}
             />
-            <button type="submit" className="admin-btn admin-btn-secondary" aria-label="Search">
+            <button type="submit" className="admin-btn admin-btn-secondary" style={{ minHeight: 40 }} aria-label="Search">
               <Search size={16} />
             </button>
           </form>
@@ -135,7 +151,7 @@ export default function BookingsClient({
       </section>
 
       {error && (
-        <div className="admin-alert admin-alert-error" role="alert" style={{ marginBottom: 18 }}>
+        <div className="admin-alert admin-alert-error" role="alert" style={{ marginBottom: 16 }}>
           {error}
         </div>
       )}
@@ -152,12 +168,11 @@ export default function BookingsClient({
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>Reference</th>
-                  <th>Cabin &amp; Stay</th>
-                  <th>Dates</th>
+                  <th>Code</th>
+                  <th>Cabin &amp; Dates</th>
                   <th>Guest</th>
-                  <th>Total</th>
-                  <th>Deposit / Paid</th>
+                  <th className="admin-num">Total</th>
+                  <th className="admin-num">Paid / Deposit</th>
                   <th>Status</th>
                   <th>Payment</th>
                   <th />
@@ -168,40 +183,37 @@ export default function BookingsClient({
                   <tr key={b.id}>
                     <td style={{ fontWeight: 600 }}>{b.booking_reference}</td>
                     <td>
-                      {b.cabin_name} ({b.stay_type})
-                    </td>
-                    <td>
-                      {b.check_in}
-                      {b.check_out !== b.check_in ? ` → ${b.check_out}` : ''}
+                      <div>{b.cabin_name} · {b.stay_type === 'day' ? 'Day' : 'Night'}</div>
+                      <div style={{ fontSize: 12, color: '#5b6d64' }}>
+                        {b.check_in}{b.check_out !== b.check_in ? ` → ${b.check_out}` : ''}
+                      </div>
                     </td>
                     <td>
                       <div>{b.customer_name}</div>
                       <div style={{ fontSize: 12, color: '#5b6d64' }}>{b.customer_phone}</div>
                     </td>
-                    <td>{lkr(b.total_amount_lkr)}</td>
-                    <td>
-                      <div>Req: {lkr(b.required_deposit_lkr)}</div>
-                      <div style={{ fontSize: 12, color: '#166534', fontWeight: 600 }}>
-                        Paid: {lkr(b.verified_paid_lkr)}
-                      </div>
+                    <td className="admin-num">{lkr(b.total_amount_lkr)}</td>
+                    <td className="admin-num">
+                      <div style={{ fontWeight: 600 }}>{lkr(b.verified_paid_lkr)}</div>
+                      <div style={{ fontSize: 12, color: '#5b6d64' }}>of {lkr(b.required_deposit_lkr)}</div>
                     </td>
                     <td>
                       <span className={`status-pill ${statusClass(b.booking_status)}`}>
-                        {b.booking_status.replace('_', ' ')}
+                        {bookingStatusText(b.booking_status)}
                       </span>
                     </td>
                     <td>
                       <span className={`status-pill ${statusClass(b.payment_status)}`}>
-                        {b.payment_status}
+                        {paymentStatusText(b.payment_status)}
                       </span>
                     </td>
-                    <td>
+                    <td style={{ textAlign: 'right' }}>
                       <Link
                         href={`/admin/bookings/${b.id}`}
                         className="admin-btn admin-btn-secondary"
-                        style={{ minHeight: 38, padding: '6px 12px' }}
+                        style={{ minHeight: 36, padding: '6px 12px' }}
                       >
-                        Manage <ArrowRight size={14} aria-hidden="true" />
+                        Open <ArrowRight size={14} aria-hidden="true" />
                       </Link>
                     </td>
                   </tr>

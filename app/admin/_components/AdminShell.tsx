@@ -23,11 +23,11 @@ interface AdminShellProps {
 }
 
 const navItems = [
-  { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/dashboard', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/calendar', label: 'Calendar', icon: CalendarDays },
-  { href: '/admin/bookings', label: 'Bookings & Payments', icon: ClipboardList },
-  { href: '/admin/reports', label: 'Revenue Reports', icon: BarChart3 },
-  { href: '/admin/settings', label: 'Settings & Security', icon: Settings },
+  { href: '/admin/bookings', label: 'Bookings', icon: ClipboardList },
+  { href: '/admin/reports', label: 'Reports', icon: BarChart3 },
+  { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
 export default function AdminShell({
@@ -58,15 +58,10 @@ export default function AdminShell({
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar" aria-label="Admin navigation">
-        <div>
-          <Link href="/admin/dashboard" className="admin-brand">
-            <span className="admin-brand-mark" aria-hidden="true">Λ</span>
-            <span>caabana.</span>
-          </Link>
-          <div style={{ paddingLeft: 8, marginTop: 6 }}>
-            <span className="admin-badge">Single Admin</span>
-          </div>
-        </div>
+        <Link href="/admin/dashboard" className="admin-brand">
+          <span className="admin-brand-mark" aria-hidden="true">Λ</span>
+          <span>caabana.</span>
+        </Link>
 
         <nav className="admin-nav">
           {navItems.map((item) => {
@@ -113,7 +108,7 @@ export default function AdminShell({
             <h1>{title}</h1>
             <p>{subtitle}</p>
           </div>
-          {actions && <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>{actions}</div>}
+          {actions && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{actions}</div>}
         </header>
         {children}
       </main>

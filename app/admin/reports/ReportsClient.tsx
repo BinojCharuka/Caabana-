@@ -14,7 +14,6 @@ interface ReportsResponse {
     outstandingConfirmedLkr: number;
     outstandingPendingLkr: number;
   };
-  dailyRevenue: Array<{ day: string; verifiedLkr: number; txCount: number }>;
   monthlyRevenue: Array<{ month: string; verifiedLkr: number; txCount: number }>;
   yearlyRevenue: Array<{ year: string; verifiedLkr: number; txCount: number }>;
   byCabin: Array<{
@@ -79,8 +78,8 @@ export default function ReportsClient({
     <AdminShell
       username={username}
       csrfToken={csrfToken}
-      title="Revenue Reports & Audit Trail"
-      subtitle="Only verified payments from the immutable payment ledger are counted as collected revenue."
+      title="Reports"
+      subtitle="Verified income collected, cabin performance, and outstanding balances."
     >
       {error && (
         <div className="admin-alert admin-alert-error" role="alert" style={{ marginBottom: 16 }}>
@@ -89,67 +88,57 @@ export default function ReportsClient({
       )}
 
       {loading && !reports ? (
-        <div className="admin-card" aria-busy="true">Loading revenue reports…</div>
+        <div className="admin-card" aria-busy="true">Loading reports…</div>
       ) : reports ? (
         <>
-          <section className="admin-stats-grid">
-            <div className="admin-stat">
-              <span className="admin-stat-label">Daily Verified Revenue</span>
+          <section className="admin-kpi-strip" aria-label="Revenue totals">
+            <div className="admin-kpi-cell">
+              <span className="admin-stat-label">Collected today</span>
               <span className="admin-stat-value">{lkr(reports.summary.dailyVerifiedLkr)}</span>
-              <span className="admin-stat-sub">For {reports.today}</span>
+              <span className="admin-stat-sub">{reports.today}</span>
             </div>
-            <div className="admin-stat">
-              <span className="admin-stat-label">Monthly Verified Revenue</span>
+            <div className="admin-kpi-cell">
+              <span className="admin-stat-label">Collected this month</span>
               <span className="admin-stat-value">{lkr(reports.summary.monthlyVerifiedLkr)}</span>
-              <span className="admin-stat-sub">Current month</span>
+              <span className="admin-stat-sub">Verified payments</span>
             </div>
-            <div className="admin-stat">
-              <span className="admin-stat-label">Yearly Verified Revenue</span>
+            <div className="admin-kpi-cell">
+              <span className="admin-stat-label">Collected this year</span>
               <span className="admin-stat-value">{lkr(reports.summary.yearlyVerifiedLkr)}</span>
-              <span className="admin-stat-sub">Current calendar year</span>
+              <span className="admin-stat-sub">Confirmed value: {lkr(reports.summary.confirmedBookingValueLkr)}</span>
             </div>
-            <div className="admin-stat">
-              <span className="admin-stat-label">Confirmed Booking Value</span>
-              <span className="admin-stat-value">{lkr(reports.summary.confirmedBookingValueLkr)}</span>
-              <span className="admin-stat-sub">Total confirmed stays</span>
-            </div>
-            <div className="admin-stat">
-              <span className="admin-stat-label">Outstanding (Confirmed)</span>
+            <div className="admin-kpi-cell">
+              <span className="admin-stat-label">Balance due</span>
               <span className="admin-stat-value">{lkr(reports.summary.outstandingConfirmedLkr)}</span>
-              <span className="admin-stat-sub">Balance due from confirmed guests</span>
-            </div>
-            <div className="admin-stat">
-              <span className="admin-stat-label">Outstanding (Pending)</span>
-              <span className="admin-stat-value">{lkr(reports.summary.outstandingPendingLkr)}</span>
-              <span className="admin-stat-sub">Unconfirmed hold value</span>
+              <span className="admin-stat-sub">Pending holds: {lkr(reports.summary.outstandingPendingLkr)}</span>
             </div>
           </section>
 
           <div className="admin-grid-2">
             <section className="admin-card">
-              <h2 style={{ marginBottom: 12 }}>Monthly &amp; Yearly Verified Revenue</h2>
+              <h2 style={{ marginBottom: 12 }}>Monthly &amp; Yearly Income</h2>
               <div className="admin-table-wrap">
                 <table className="admin-table">
                   <thead>
                     <tr>
                       <th>Period</th>
-                      <th>Payments</th>
-                      <th>Verified Revenue</th>
+                      <th className="admin-num">Payments</th>
+                      <th className="admin-num">Collected</th>
                     </tr>
                   </thead>
                   <tbody>
                     {reports.monthlyRevenue.map((m) => (
                       <tr key={m.month}>
                         <td style={{ fontWeight: 600 }}>{m.month}</td>
-                        <td>{m.txCount}</td>
-                        <td style={{ fontWeight: 600 }}>{lkr(m.verifiedLkr)}</td>
+                        <td className="admin-num">{m.txCount}</td>
+                        <td className="admin-num" style={{ fontWeight: 600 }}>{lkr(m.verifiedLkr)}</td>
                       </tr>
                     ))}
                     {reports.yearlyRevenue.map((y) => (
                       <tr key={`y-${y.year}`} style={{ background: '#f7f9f7' }}>
                         <td style={{ fontWeight: 700 }}>Year {y.year}</td>
-                        <td>{y.txCount}</td>
-                        <td style={{ fontWeight: 700 }}>{lkr(y.verifiedLkr)}</td>
+                        <td className="admin-num">{y.txCount}</td>
+                        <td className="admin-num" style={{ fontWeight: 700 }}>{lkr(y.verifiedLkr)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -158,66 +147,67 @@ export default function ReportsClient({
             </section>
 
             <section className="admin-card">
-              <h2 style={{ marginBottom: 12 }}>Cabin &amp; Booking Statistics</h2>
-              <div className="admin-table-wrap" style={{ marginBottom: 18 }}>
+              <h2 style={{ marginBottom: 12 }}>By Cabin</h2>
+              <div className="admin-table-wrap" style={{ marginBottom: 14 }}>
                 <table className="admin-table">
                   <thead>
                     <tr>
                       <th>Cabin</th>
-                      <th>Confirmed</th>
-                      <th>Confirmed Value</th>
-                      <th>Verified Paid</th>
+                      <th className="admin-num">Confirmed</th>
+                      <th className="admin-num">Booking Value</th>
+                      <th className="admin-num">Collected</th>
                     </tr>
                   </thead>
                   <tbody>
                     {reports.byCabin.map((c) => (
                       <tr key={c.cabinName}>
                         <td style={{ fontWeight: 600 }}>{c.cabinName}</td>
-                        <td>{c.confirmedCount}</td>
-                        <td>{lkr(c.confirmedValueLkr)}</td>
-                        <td style={{ fontWeight: 600 }}>{lkr(c.verifiedCollectedLkr)}</td>
+                        <td className="admin-num">{c.confirmedCount}</td>
+                        <td className="admin-num">{lkr(c.confirmedValueLkr)}</td>
+                        <td className="admin-num" style={{ fontWeight: 600 }}>{lkr(c.verifiedCollectedLkr)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {reports.byStatus.map((s) => (
-                  <div key={s.status} style={{ padding: '8px 12px', borderRadius: 10, background: '#f1f4ef', fontSize: 12 }}>
-                    <strong>{s.status.replace('_', ' ')}:</strong> {s.count} ({lkr(s.totalValueLkr)})
+                  <div key={s.status} style={{ padding: '6px 10px', borderRadius: 6, background: '#f4f6f3', fontSize: 12 }}>
+                    <strong>{s.status.replace('_', ' ')}:</strong> {s.count}
                   </div>
                 ))}
               </div>
             </section>
           </div>
 
-          <section className="admin-card">
-            <h2 style={{ marginBottom: 12 }}>Immutable Security &amp; Operations Audit Log</h2>
+          <details className="admin-details">
+            <summary>
+              <span>Security &amp; Activity Log ({logs.length})</span>
+              <span style={{ fontSize: 12, color: '#5b6d64', fontWeight: 500 }}>Click to expand</span>
+            </summary>
             <div className="admin-table-wrap">
               <table className="admin-table">
                 <thead>
                   <tr>
-                    <th>Timestamp</th>
+                    <th>Time</th>
                     <th>Action</th>
-                    <th>Actor</th>
-                    <th>Target</th>
+                    <th>By</th>
                     <th>IP</th>
                   </tr>
                 </thead>
                 <tbody>
                   {logs.map((l) => (
                     <tr key={l.id}>
-                      <td style={{ fontSize: 12 }}>{new Date(l.created_at).toLocaleString()}</td>
+                      <td>{new Date(l.created_at).toLocaleString()}</td>
                       <td style={{ fontWeight: 600 }}>{l.action}</td>
                       <td>{l.actor_type}</td>
-                      <td>{l.target_type || '—'}</td>
-                      <td style={{ fontSize: 12 }}>{l.ip_address || '—'}</td>
+                      <td>{l.ip_address || '—'}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </section>
+          </details>
         </>
       ) : null}
     </AdminShell>
