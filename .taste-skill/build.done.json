@@ -1,0 +1,11 @@
+{
+ "page": "out/index.html",
+ "url": null,
+ "root": "out",
+ "kind": "place",
+ "category": "A-frame cabins in Sri Lanka",
+ "primary": "Plan your escape",
+ "rounds": 3,
+ "start": "2026-12-05T14:59:05.169Z",
+ "by": "gate.mjs --start"
+}

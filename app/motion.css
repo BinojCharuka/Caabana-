@@ -7,11 +7,11 @@
 .navbar.floating { height: 58px; top: 12px; }
 .hero-image { opacity: 1; visibility: hidden; transition: none; animation: none; transform: scale(1.025); }
 .hero-image.previous { visibility: visible; z-index: 0; }
-.hero-image.active { visibility: visible; z-index: 1; animation: scene-rise 1000ms var(--ease-pop) both; }
-.depth-layer { animation: scene-rise 1000ms var(--ease-pop) both; }
+.hero-image.active { visibility: visible; z-index: 1; animation: scene-rise 500ms var(--ease-pop) both; }
+.depth-layer { animation: scene-rise 500ms var(--ease-pop) both; }
 .hero-title { overflow: hidden; padding-bottom: 8px; }
-.hero-title h1 { animation: title-rise 850ms var(--ease-pop) both; }
-.hero-copy .hero-caption { animation: copy-rise 700ms var(--ease-pop) both; }
+.hero-title h1 { animation: title-rise 450ms var(--ease-pop) both; }
+.hero-copy .hero-caption { animation: copy-rise 380ms var(--ease-pop) both; }
 @keyframes scene-rise {
   from { transform: translateY(42px) scale(1.085); clip-path: inset(2% 2% 0 round 24px); }
   to { transform: translateY(0) scale(1.025); clip-path: inset(0 round 0); }
