@@ -18,6 +18,21 @@
   height: 100svh;
 }
 
+.admin-sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-mobile-header-actions {
+  display: none;
+}
+
+.admin-mobile-dock {
+  display: none;
+}
+
 .admin-brand {
   display: inline-flex;
   align-items: center;
@@ -442,28 +457,135 @@
     grid-template-columns: 1fr;
   }
 
+  /* Apple-style sticky frosted floating top bar */
   .admin-sidebar {
-    position: static;
+    position: sticky;
+    top: max(10px, env(safe-area-inset-top));
+    z-index: 40;
     height: auto;
-    padding: 14px;
-    gap: 12px;
+    margin: 10px 12px 0;
+    padding: 8px 10px 8px 14px;
+    border-radius: 22px;
+    background: rgb(23 39 34 / 86%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    box-shadow:
+      0 10px 30px rgb(15 26 21 / 20%),
+      inset 0 1px 0 rgb(255 255 255 / 16%);
+    gap: 0;
   }
 
-  .admin-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px;
+  .admin-brand {
+    padding: 4px 2px;
+    font-size: 19px;
   }
 
-  .admin-nav a {
-    padding: 8px 12px;
-    min-height: 44px;
-  }
-
+  .admin-nav,
   .admin-sidebar-foot {
-    flex-direction: row;
+    display: none;
+  }
+
+  .admin-mobile-header-actions {
+    display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .admin-mobile-user {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgb(255 255 255 / 72%);
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 8%);
+  }
+
+  .admin-mobile-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 10%);
+    color: var(--white);
+    transition: transform 120ms ease, background 120ms ease;
+  }
+
+  .admin-mobile-icon-btn:active {
+    transform: scale(0.95);
+    background: rgb(255 255 255 / 18%);
+  }
+
+  .admin-mobile-signout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 12%);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 120ms ease, background 120ms ease;
+  }
+
+  .admin-mobile-signout-btn:active {
+    transform: scale(0.96);
+    background: rgb(255 255 255 / 20%);
+  }
+
+  .admin-main {
+    padding: 20px 14px calc(104px + env(safe-area-inset-bottom));
+  }
+
+  /* Apple iOS-inspired floating bottom tab dock in the thumb zone */
+  .admin-mobile-dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    border-radius: 26px;
+    background: rgb(23 39 34 / 88%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 18%);
+    box-shadow:
+      0 14px 36px rgb(12 24 19 / 26%),
+      inset 0 1px 0 rgb(255 255 255 / 18%);
+  }
+
+  .admin-mobile-dock a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 6px 4px;
+    border-radius: 19px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgb(255 255 255 / 72%);
+    transition: transform 120ms ease, background 150ms ease, color 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .admin-mobile-dock a:active {
+    transform: scale(0.94);
+  }
+
+  .admin-mobile-dock a.active {
+    background: rgb(255 255 255 / 16%);
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .admin-kpi-strip {
@@ -476,6 +598,46 @@
 
   .admin-grid-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .admin-mobile-user {
+    display: none;
+  }
+
+  .admin-mobile-dock a {
+    font-size: 10px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (max-width: 960px) {
+    .admin-sidebar,
+    .admin-mobile-dock {
+      background: #172722;
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  @media (max-width: 960px) {
+    .admin-sidebar,
+    .admin-mobile-dock {
+      background: #172722;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-mobile-icon-btn,
+  .admin-mobile-signout-btn,
+  .admin-mobile-dock a,
+  .admin-nav a,
+  .admin-btn {
+    transition: none;
   }
 }
 

@@ -55,25 +55,53 @@ export default function AdminShell({
     }
   }
 
+  const isItemActive = (href: string) =>
+    pathname === href || (href !== '/admin/dashboard' && pathname.startsWith(href));
+
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar" aria-label="Admin navigation">
-        <Link href="/admin/dashboard" className="admin-brand">
-          <span className="admin-brand-mark" aria-hidden="true">Λ</span>
-          <span>caabana.</span>
-        </Link>
+        <div className="admin-sidebar-top">
+          <Link href="/admin/dashboard" className="admin-brand">
+            <span className="admin-brand-mark" aria-hidden="true">Λ</span>
+            <span>caabana.</span>
+          </Link>
 
-        <nav className="admin-nav">
+          <div className="admin-mobile-header-actions">
+            <span className="admin-mobile-user" title={`Signed in as ${username}`}>
+              {username}
+            </span>
+            <Link
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="admin-mobile-icon-btn"
+              aria-label="Open public site"
+              title="Open public site"
+            >
+              <ExternalLink size={17} aria-hidden="true" />
+            </Link>
+            <button
+              type="button"
+              className="admin-mobile-signout-btn"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              aria-label="Sign out"
+            >
+              <LogOut size={16} aria-hidden="true" />
+              <span>{loggingOut ? '…' : 'Sign out'}</span>
+            </button>
+          </div>
+        </div>
+
+        <nav className="admin-nav" aria-label="Desktop navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const active =
-              pathname === item.href ||
-              (item.href !== '/admin/dashboard' && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={active ? 'active' : undefined}
+                className={isItemActive(item.href) ? 'active' : undefined}
               >
                 <Icon size={17} aria-hidden="true" />
                 <span>{item.label}</span>
@@ -112,6 +140,24 @@ export default function AdminShell({
         </header>
         {children}
       </main>
+
+      <nav className="admin-mobile-dock" aria-label="Mobile navigation">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = isItemActive(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={active ? 'active' : undefined}
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon size={19} strokeWidth={active ? 2.25 : 1.85} aria-hidden="true" />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }
