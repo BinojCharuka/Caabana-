@@ -100,6 +100,9 @@ interface SubmittedBookingResponse {
 export default function Home() {
   const [cabins, setCabins] = useState(initialCabins);
   const [scene, setScene] = useState({ current: 0, previous: 0 });
+  const [loadedSlides, setLoadedSlides] = useState<number[]>([0]);
+  const [bookingBgLoaded, setBookingBgLoaded] = useState(false);
+  const bookingSectionRef = useRef<HTMLElement>(null);
   const slide = scene.current;
   const setSlide = (next: number | ((current: number) => number)) =>
     setScene((current) => ({
@@ -193,6 +196,35 @@ export default function Home() {
         });
       })
       .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setLoadedSlides((prev) => (prev.includes(slide) ? prev : [...prev, slide]));
+    if (introActive) return;
+    const timer = setTimeout(() => {
+      setLoadedSlides([0, 1, 2, 3]);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [slide, introActive]);
+
+  useEffect(() => {
+    const el = bookingSectionRef.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setBookingBgLoaded(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setBookingBgLoaded(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -396,18 +428,21 @@ export default function Home() {
         <main>
           <section id="home" className="hero" aria-label="Cabin slideshow">
             <div className="hero-images">
-              {slides.map((s, i) => (
-                <img
-                  key={s.image}
-                  src={s.image}
-                  alt=""
-                  fetchPriority={i === 0 ? 'high' : 'low'}
-                  decoding="async"
-                  className={`hero-image ${
-                    slide === i ? 'active' : scene.previous === i ? 'previous' : ''
-                  }`}
-                />
-              ))}
+              {slides.map((s, i) =>
+                loadedSlides.includes(i) ? (
+                  <img
+                    key={s.image}
+                    src={s.image}
+                    alt=""
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : 'low'}
+                    decoding="async"
+                    className={`hero-image ${
+                      slide === i ? 'active' : scene.previous === i ? 'previous' : ''
+                    }`}
+                  />
+                ) : null
+              )}
             </div>
             <div className="hero-shade" />
             <div className="hero-title">
@@ -689,6 +724,7 @@ export default function Home() {
                       src={cabins[name].image}
                       alt={`${name} wooden A-frame cabin concept`}
                       loading="lazy"
+                      decoding="async"
                     />
                     <span className="photo-caption">
                       {i === 0 ? 'A quiet kind of happy.' : 'A world of your own.'}
@@ -743,6 +779,7 @@ export default function Home() {
                 src={current.image}
                 alt={`${cabin} cabin concept in the forest`}
                 loading="lazy"
+                decoding="async"
               />
               <div>
                 <span>{cabin}</span>
@@ -831,6 +868,7 @@ export default function Home() {
                   src="/images/coffee.jpg"
                   alt="Coffee for a slow morning"
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
               <figure className="reveal">
@@ -838,6 +876,7 @@ export default function Home() {
                   src="/images/hero.webp"
                   alt="An illuminated cabin surrounded by trees, concept visualization"
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
               <figure className="reveal">
@@ -845,11 +884,16 @@ export default function Home() {
                   src="/images/forest.jpg"
                   alt="Sunlight finding its way through the forest"
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
             </div>
           </section>
-          <section id="booking" className="booking section">
+          <section
+            id="booking"
+            ref={bookingSectionRef}
+            className={`booking section ${bookingBgLoaded ? 'bg-loaded' : ''}`}
+          >
             <div className="booking-intro reveal">
               <TreePine size={35} />
               <h2>

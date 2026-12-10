@@ -43,7 +43,9 @@ html { scroll-padding-top:96px; }
 .moment-grid { align-items:stretch; gap:24px; }
 .moment-grid figure { padding:10px; }
 .moment-grid img, .moment-grid figure:nth-child(2) img { height:410px; }
-.booking { background:linear-gradient(#172b24df,#172b24df),url('/images/escape.webp') center/cover; }
+.cabin-photo, .experience-photo, .moment-grid figure img { background-color:#dce3dd; }
+.booking { background:#172b24; }
+.booking.bg-loaded { background:linear-gradient(#172b24df,#172b24df),url('/images/escape.webp') center/cover; }
 .booking-form { border-radius:20px; }
 .booking-form label, .availability label { font-size:14px; }
 .booking-form input, .booking-form textarea, .booking-form select { min-height:48px; }

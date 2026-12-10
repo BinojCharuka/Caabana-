@@ -356,7 +356,7 @@ export default function SettingsClient({
 
               {qrDataUrl && (
                 <form onSubmit={confirmMfaEnable} className="admin-form-grid">
-                  <img src={qrDataUrl} alt="Authenticator QR code" width={180} height={180} style={{ width: 180, height: 180, borderRadius: 10 }} />
+                  <img src={qrDataUrl} alt="Authenticator QR code" width={180} height={180} loading="lazy" decoding="async" style={{ width: 180, height: 180, borderRadius: 10 }} />
                   <p style={{ fontSize: 12, wordBreak: 'break-all' }}>Manual code: <code>{manualSecret}</code></p>
                   <div className="admin-field">
                     <label htmlFor="mfa-verify">6-digit code from your app</label>
