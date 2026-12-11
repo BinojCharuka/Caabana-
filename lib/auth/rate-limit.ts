@@ -86,3 +86,69 @@ export function computeProgressiveLockMinutes(failedAttempts: number): number {
   if (failedAttempts < 12) return 10;
   return 30;
 }
+
+export async function checkDistributedRateLimit(
+  key: string,
+  limit: number,
+  windowSeconds: number
+): Promise<{
+  allowed: boolean;
+  retryAfterSeconds: number;
+  remaining: number;
+}> {
+  const safeKey = key.slice(0, 140);
+  // Fast in-memory pre-check to absorb local floods immediately
+  const mem = checkMemoryRateLimit(`m:${safeKey}`, limit, windowSeconds * 1000);
+  if (!mem.allowed) {
+    return {
+      allowed: false,
+      retryAfterSeconds: mem.retryAfterSeconds,
+      remaining: 0,
+    };
+  }
+
+  try {
+    const res = await query<{ hit_count: number; ttl_sec: number }>(
+      `INSERT INTO api_rate_limits (bucket_key, hit_count, window_expires_at)
+       VALUES ($1, 1, NOW() + ($2 || ' seconds')::interval)
+       ON CONFLICT (bucket_key) DO UPDATE
+         SET hit_count = CASE
+               WHEN api_rate_limits.window_expires_at <= NOW() THEN 1
+               ELSE api_rate_limits.hit_count + 1
+             END,
+             window_expires_at = CASE
+               WHEN api_rate_limits.window_expires_at <= NOW()
+               THEN NOW() + ($2 || ' seconds')::interval
+               ELSE api_rate_limits.window_expires_at
+             END
+       RETURNING
+         hit_count,
+         GREATEST(1, CEIL(EXTRACT(EPOCH FROM (window_expires_at - NOW()))))::int AS ttl_sec`,
+      [safeKey, String(windowSeconds)]
+    );
+
+    // Opportunistic cleanup of expired buckets (~2% of calls)
+    if (Math.random() < 0.02) {
+      void query('DELETE FROM api_rate_limits WHERE window_expires_at <= NOW()').catch(
+        () => {}
+      );
+    }
+
+    const row = res.rows[0];
+    const count = row?.hit_count ?? 1;
+    const ttl = row?.ttl_sec ?? windowSeconds;
+    const allowed = count <= limit;
+    return {
+      allowed,
+      retryAfterSeconds: allowed ? 0 : Math.max(1, ttl),
+      remaining: Math.max(0, limit - count),
+    };
+  } catch {
+    // Memory check already passed; return allowed if DB rate-limit table is unavailable.
+    return {
+      allowed: true,
+      retryAfterSeconds: 0,
+      remaining: 1,
+    };
+  }
+}

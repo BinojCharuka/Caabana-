@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
+import { checkMemoryRateLimit } from '@/lib/auth/rate-limit';
+import { getClientIp } from '@/lib/security/http';
 
 const SAFE_MEDIA_FILE_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/;
@@ -12,9 +14,19 @@ const MIME_BY_EXT: Record<string, string> = {
 };
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   context: { params: Promise<{ file: string }> }
 ) {
+  const ip = getClientIp(req);
+  const maxReq = process.env.NODE_ENV === 'production' ? 240 : 600;
+  const limit = checkMemoryRateLimit(`pub:media:${ip}`, maxReq, 60_000);
+  if (!limit.allowed) {
+    return new NextResponse('Too many requests', {
+      status: 429,
+      headers: { 'Retry-After': String(limit.retryAfterSeconds) },
+    });
+  }
+
   const { file } = await context.params;
   if (!SAFE_MEDIA_FILE_RE.test(file)) {
     return new NextResponse('Not found', { status: 404 });

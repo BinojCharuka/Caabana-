@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { query } from '@/lib/db/pool';
 import { recordAuditEvent } from '@/lib/audit';
-import { checkMemoryRateLimit } from '@/lib/auth/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/auth/rate-limit';
 import {
   createAdminSession,
   getPendingMfaSession,
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = getClientIp(req);
-  const rate = checkMemoryRateLimit(`mfa:${pending.adminId}:${ip}`, 10, 5 * 60_000);
+  const rate = await checkDistributedRateLimit(`mfa:${pending.adminId}:${ip}`, 10, 300);
   if (!rate.allowed) {
     return jsonError('Too many verification attempts.', 429, {
       'Retry-After': String(rate.retryAfterSeconds),

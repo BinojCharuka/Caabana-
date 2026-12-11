@@ -20,7 +20,9 @@ export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireAdminApiAuth(req);
+  const auth = await requireAdminApiAuth(req, {
+    rateLimit: { limit: 30, windowSeconds: 60, scope: 'admin:payment' },
+  });
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;

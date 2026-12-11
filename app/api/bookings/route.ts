@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { checkMemoryRateLimit } from '@/lib/auth/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/auth/rate-limit';
 import { AvailabilityError, createBookingRequest } from '@/lib/booking/availability';
 import { buildWhatsAppReceiptUrl } from '@/lib/booking/whatsapp';
 import {
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
 
   const ip = getClientIp(req);
   const maxRequests = process.env.NODE_ENV === 'production' ? 25 : 100;
-  const limit = checkMemoryRateLimit(`book:${ip}`, maxRequests, 10 * 60_000);
+  const limit = await checkDistributedRateLimit(`book:${ip}`, maxRequests, 600);
   if (!limit.allowed) {
     return jsonError('Too many booking requests. Please try again shortly.', 429, {
       'Retry-After': String(limit.retryAfterSeconds),

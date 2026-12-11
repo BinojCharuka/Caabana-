@@ -15,7 +15,9 @@ function signChallenge(payload: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const auth = await requireAdminApiAuth(req);
+  const auth = await requireAdminApiAuth(req, {
+    rateLimit: { limit: 10, windowSeconds: 300, scope: 'admin:mfa-setup' },
+  });
   if (!auth.ok) return auth.response;
 
   const secret = generateBase32Secret();

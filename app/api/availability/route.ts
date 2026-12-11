@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { checkMemoryRateLimit } from '@/lib/auth/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/auth/rate-limit';
 import { AvailabilityError, checkAvailability } from '@/lib/booking/availability';
 import { getClientIp, isSameOriginRequest, jsonError, parseJsonBody } from '@/lib/security/http';
 
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
   const ip = getClientIp(req);
   const maxRequests = process.env.NODE_ENV === 'production' ? 60 : 200;
-  const limit = checkMemoryRateLimit(`avail:${ip}`, maxRequests, 60_000);
+  const limit = await checkDistributedRateLimit(`avail:${ip}`, maxRequests, 60);
   if (!limit.allowed) {
     return jsonError('Too many availability checks. Please slow down.', 429, {
       'Retry-After': String(limit.retryAfterSeconds),

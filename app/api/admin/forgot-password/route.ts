@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { query, withTransaction } from '@/lib/db/pool';
 import { recordAuditEvent } from '@/lib/audit';
-import { checkMemoryRateLimit } from '@/lib/auth/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/auth/rate-limit';
 import { constantTimeEqual, sha256Hex } from '@/lib/security/crypto';
 import {
   getClientIp,
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = getClientIp(req);
-  const limit = checkMemoryRateLimit(`forgot:${ip}`, 8, 15 * 60_000);
+  const limit = await checkDistributedRateLimit(`forgot:${ip}`, 8, 900);
   if (!limit.allowed) {
     return jsonError('Too many recovery attempts. Please try again later.', 429, {
       'Retry-After': String(limit.retryAfterSeconds),

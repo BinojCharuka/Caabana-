@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { query } from '@/lib/db/pool';
 import { recordAuditEvent } from '@/lib/audit';
-import { checkMemoryRateLimit } from '@/lib/auth/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/auth/rate-limit';
 import { releaseExpiredHolds } from '@/lib/booking/availability';
 import { normalizePhoneNumber } from '@/lib/booking/dates';
 import { getAppSettings } from '@/lib/booking/settings';
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
   const ip = getClientIp(req);
   const maxRequests = process.env.NODE_ENV === 'production' ? 25 : 100;
-  const limit = checkMemoryRateLimit(`track:${ip}`, maxRequests, 10 * 60_000);
+  const limit = await checkDistributedRateLimit(`track:${ip}`, maxRequests, 600);
   if (!limit.allowed) {
     return jsonError('Too many lookup attempts. Please wait a few minutes.', 429, {
       'Retry-After': String(limit.retryAfterSeconds),

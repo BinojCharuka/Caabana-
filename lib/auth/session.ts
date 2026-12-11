@@ -1,8 +1,9 @@
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import { query, withTransaction } from '@/lib/db/pool';
+import { checkDistributedRateLimit } from '@/lib/auth/rate-limit';
 import { constantTimeEqual, randomToken, sha256Hex } from '@/lib/security/crypto';
-import { isSameOriginRequest } from '@/lib/security/http';
+import { getClientIp, isSameOriginRequest } from '@/lib/security/http';
 
 if (typeof window !== 'undefined') {
   throw new Error('lib/auth/session must never be imported in client-side code.');
@@ -184,7 +185,10 @@ export async function getPendingMfaSession(
 
 export async function requireAdminApiAuth(
   req: NextRequest,
-  options: { requireCsrf?: boolean } = {}
+  options: {
+    requireCsrf?: boolean;
+    rateLimit?: { limit: number; windowSeconds: number; scope?: string };
+  } = {}
 ): Promise<
   | { ok: true; session: AdminSessionContext & { tokenHash: string } }
   | { ok: false; response: NextResponse }
@@ -195,7 +199,10 @@ export async function requireAdminApiAuth(
   if (!found || found.mfaPending) {
     return {
       ok: false,
-      response: NextResponse.json({ error: 'Unauthorized.' }, { status: 401 }),
+      response: NextResponse.json(
+        { error: 'Unauthorized.' },
+        { status: 401, headers: { 'Cache-Control': 'no-store' } }
+      ),
     };
   }
 
@@ -205,7 +212,10 @@ export async function requireAdminApiAuth(
     if (!isSameOriginRequest(req)) {
       return {
         ok: false,
-        response: NextResponse.json({ error: 'Forbidden origin.' }, { status: 403 }),
+        response: NextResponse.json(
+          { error: 'Forbidden origin.' },
+          { status: 403, headers: { 'Cache-Control': 'no-store' } }
+        ),
       };
     }
     const csrfHeader = req.headers.get('x-csrf-token') || '';
@@ -214,10 +224,38 @@ export async function requireAdminApiAuth(
         ok: false,
         response: NextResponse.json(
           { error: 'Invalid or missing CSRF token.' },
-          { status: 403 }
+          { status: 403, headers: { 'Cache-Control': 'no-store' } }
         ),
       };
     }
+  }
+
+  const isRead = ['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+  const rl = options.rateLimit ?? {
+    limit: isRead ? 150 : 60,
+    windowSeconds: 60,
+    scope: isRead ? 'admin:read' : 'admin:write',
+  };
+  const ip = getClientIp(req);
+  const rate = await checkDistributedRateLimit(
+    `${rl.scope || 'admin'}:${found.adminId}:${ip}`,
+    rl.limit,
+    rl.windowSeconds
+  );
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: 'Too many admin requests. Please slow down.' },
+        {
+          status: 429,
+          headers: {
+            'Retry-After': String(rate.retryAfterSeconds),
+            'Cache-Control': 'no-store',
+          },
+        }
+      ),
+    };
   }
 
   return { ok: true, session: found };

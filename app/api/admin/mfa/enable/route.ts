@@ -19,7 +19,9 @@ const enableSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const auth = await requireAdminApiAuth(req);
+  const auth = await requireAdminApiAuth(req, {
+    rateLimit: { limit: 10, windowSeconds: 300, scope: 'admin:mfa-enable' },
+  });
   if (!auth.ok) return auth.response;
 
   const body = await parseJsonBody(req, 4096);

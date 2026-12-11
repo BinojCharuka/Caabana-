@@ -46,7 +46,9 @@ function detectRasterImageExt(buf: Buffer): 'jpg' | 'png' | 'webp' | null {
 
 export async function POST(req: NextRequest) {
   try {
-    const auth = await requireAdminApiAuth(req);
+    const auth = await requireAdminApiAuth(req, {
+      rateLimit: { limit: 25, windowSeconds: 300, scope: 'admin:upload' },
+    });
     if (!auth.ok) return auth.response;
 
     let formData: FormData;

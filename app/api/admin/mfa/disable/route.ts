@@ -14,7 +14,9 @@ const disableSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const auth = await requireAdminApiAuth(req);
+  const auth = await requireAdminApiAuth(req, {
+    rateLimit: { limit: 8, windowSeconds: 900, scope: 'admin:mfa-disable' },
+  });
   if (!auth.ok) return auth.response;
 
   const body = await parseJsonBody(req, 2048);
