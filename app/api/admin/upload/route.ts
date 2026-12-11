@@ -5,16 +5,24 @@ import { NextRequest, NextResponse } from 'next/server';
 import { recordAuditEvent } from '@/lib/audit';
 import { requireAdminApiAuth } from '@/lib/auth/session';
 import { getClientIp, jsonError } from '@/lib/security/http';
+import {
+  isImageHubConfigured,
+  uploadToImageHubStorage,
+} from '@/lib/storage/imagehub';
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
 
+const MIME_BY_EXT: Record<'jpg' | 'png' | 'webp', string> = {
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+};
+
 function detectRasterImageExt(buf: Buffer): 'jpg' | 'png' | 'webp' | null {
   if (buf.length < 12) return null;
-  // JPEG: FF D8 FF
   if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
     return 'jpg';
   }
-  // PNG: 89 50 4E 47 0D 0A 1A 0A
   if (
     buf[0] === 0x89 &&
     buf[1] === 0x50 &&
@@ -27,7 +35,6 @@ function detectRasterImageExt(buf: Buffer): 'jpg' | 'png' | 'webp' | null {
   ) {
     return 'png';
   }
-  // WebP: RIFF....WEBP
   if (
     buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
     buf.subarray(8, 12).toString('ascii') === 'WEBP'
@@ -63,20 +70,55 @@ export async function POST(req: NextRequest) {
     return jsonError('Only JPG, PNG, and WebP images are allowed.', 400);
   }
 
-  const fileName = `${crypto.randomUUID()}.${ext}`;
+  const safeFilename = `${crypto.randomUUID()}.${ext}`;
+  const ip = getClientIp(req);
+
+  if (isImageHubConfigured()) {
+    try {
+      const uploaded = await uploadToImageHubStorage({
+        buffer,
+        filename: file.name || safeFilename,
+        mimeType: MIME_BY_EXT[ext],
+      });
+
+      await recordAuditEvent({
+        action: 'SITE_IMAGE_UPLOADED',
+        actorType: 'ADMIN',
+        actorId: auth.session.adminId,
+        targetType: 'media',
+        targetId: uploaded.fileId || safeFilename,
+        ipAddress: ip,
+        metadata: { provider: 'imagehub', sizeBytes: buffer.length, ext },
+      });
+
+      return NextResponse.json(
+        { url: uploaded.url, provider: 'imagehub' },
+        { status: 201 }
+      );
+    } catch (err) {
+      return jsonError(
+        err instanceof Error ? err.message : 'Cloud storage upload failed.',
+        502
+      );
+    }
+  }
+
   const uploadDir = path.join(process.cwd(), 'storage', 'uploads');
   await fs.mkdir(uploadDir, { recursive: true });
-  await fs.writeFile(path.join(uploadDir, fileName), buffer, { mode: 0o644 });
+  await fs.writeFile(path.join(uploadDir, safeFilename), buffer, { mode: 0o644 });
 
   await recordAuditEvent({
     action: 'SITE_IMAGE_UPLOADED',
     actorType: 'ADMIN',
     actorId: auth.session.adminId,
     targetType: 'media',
-    targetId: fileName,
-    ipAddress: getClientIp(req),
-    metadata: { sizeBytes: buffer.length, ext },
+    targetId: safeFilename,
+    ipAddress: ip,
+    metadata: { provider: 'local', sizeBytes: buffer.length, ext },
   });
 
-  return NextResponse.json({ url: `/api/media/${fileName}` }, { status: 201 });
+  return NextResponse.json(
+    { url: `/api/media/${safeFilename}`, provider: 'local' },
+    { status: 201 }
+  );
 }

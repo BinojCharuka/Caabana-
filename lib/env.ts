@@ -34,6 +34,9 @@ const envSchema = z.object({
     .string()
     .regex(/^[0-9a-fA-F]{64}$/, 'MFA_ENCRYPTION_KEY must be 64 hex characters (32 bytes)'),
   APP_TIMEZONE: z.string().min(1).default('Asia/Colombo'),
+  IMAGEHUB_PROJECT_ID: z.string().trim().optional(),
+  IMAGEHUB_API_KEY: z.string().trim().optional(),
+  IMAGEHUB_BASE_URL: z.string().trim().optional(),
 });
 
 export type ServerEnv = z.infer<typeof envSchema>;
