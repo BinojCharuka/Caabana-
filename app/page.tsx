@@ -22,6 +22,7 @@ import {
   Pause,
   Play,
 } from 'lucide-react';
+import { DEFAULT_SITE_CONTENT, type SiteContent } from '@/lib/booking/site-content';
 
 const initialCabins = {
   Bliss: {
@@ -31,6 +32,7 @@ const initialCabins = {
     day: 12500,
     night: 22500,
     image: '/images/hero.webp',
+    photoCaption: 'A quiet kind of happy.',
   },
   Escape: {
     line: 'Go a little further from ordinary.',
@@ -39,16 +41,20 @@ const initialCabins = {
     day: 15500,
     night: 28500,
     image: '/images/escape.webp',
+    photoCaption: 'A world of your own.',
   },
 };
 type Cabin = keyof typeof initialCabins;
 
-const slides: { name: Cabin; image: string; caption: string }[] = [
-  { name: 'Bliss', image: '/images/hero.webp', caption: 'A little closer to nowhere.' },
-  { name: 'Escape', image: '/images/escape.webp', caption: 'Somewhere you can just be.' },
-  { name: 'Bliss', image: '/images/forest.jpg', caption: 'Less rush. More green.' },
-  { name: 'Escape', image: '/images/coffee.jpg', caption: 'Stay for the slow mornings.' },
-];
+function renderMultiline(text: string) {
+  const lines = text.split('\n');
+  return lines.map((line, idx) => (
+    <span key={idx}>
+      {line}
+      {idx < lines.length - 1 && <br />}
+    </span>
+  ));
+}
 
 const money = (n: number) => new Intl.NumberFormat('en-LK').format(n);
 const today = () => {
@@ -99,15 +105,17 @@ interface SubmittedBookingResponse {
 
 export default function Home() {
   const [cabins, setCabins] = useState(initialCabins);
+  const [siteContent, setSiteContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
+  const slides = siteContent.slides;
   const [scene, setScene] = useState({ current: 0, previous: 0 });
   const [loadedSlides, setLoadedSlides] = useState<number[]>([0]);
   const [bookingBgLoaded, setBookingBgLoaded] = useState(false);
   const bookingSectionRef = useRef<HTMLElement>(null);
-  const slide = scene.current;
+  const slide = scene.current % slides.length;
   const setSlide = (next: number | ((current: number) => number)) =>
     setScene((current) => ({
-      previous: current.current,
-      current: typeof next === 'function' ? next(current.current) : next,
+      previous: current.current % slides.length,
+      current: typeof next === 'function' ? next(current.current % slides.length) : next,
     }));
   const [paused, setPaused] = useState(false),
     [scrolled, setScrolled] = useState(false),
@@ -173,20 +181,31 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    fetch('/api/cabins')
+    fetch('/api/content', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
+        if (data?.content) {
+          setSiteContent(data.content as SiteContent);
+        }
         if (!data?.cabins) return;
         setCabins((prev) => {
           const updated = { ...prev };
           for (const c of data.cabins as Array<{
             name: string;
+            tagline?: string;
+            description?: string;
+            imageUrl?: string;
+            photoCaption?: string;
             dayPriceLkr: number;
             nightPriceLkr: number;
           }>) {
             if (c.name === 'Bliss' || c.name === 'Escape') {
               updated[c.name] = {
                 ...updated[c.name],
+                line: c.tagline || updated[c.name].line,
+                description: c.description || updated[c.name].description,
+                image: c.imageUrl || updated[c.name].image,
+                photoCaption: c.photoCaption || updated[c.name].photoCaption,
                 day: c.dayPriceLkr,
                 night: c.nightPriceLkr,
               };
@@ -202,10 +221,10 @@ export default function Home() {
     setLoadedSlides((prev) => (prev.includes(slide) ? prev : [...prev, slide]));
     if (introActive) return;
     const timer = setTimeout(() => {
-      setLoadedSlides([0, 1, 2, 3]);
+      setLoadedSlides(Array.from({ length: slides.length }, (_, i) => i));
     }, 600);
     return () => clearTimeout(timer);
-  }, [slide, introActive]);
+  }, [slide, introActive, slides.length]);
 
   useEffect(() => {
     const el = bookingSectionRef.current;
@@ -231,6 +250,7 @@ export default function Home() {
     if (
       paused ||
       introActive ||
+      slides.length <= 1 ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     )
       return;
@@ -242,7 +262,7 @@ export default function Home() {
       3500
     );
     return () => clearInterval(timer);
-  }, [paused, introActive]);
+  }, [paused, introActive, slides.length]);
 
   useEffect(() => {
     if (!menu) return;
@@ -448,9 +468,9 @@ export default function Home() {
             <div className="hero-title">
               <h1
                 key={slide}
-                aria-label={`${slides[slide].name} — A-frame cabins in Sri Lanka`}
+                aria-label={`${slides[slide].cabinName} — A-frame cabins in Sri Lanka`}
               >
-                {slides[slide].name.toUpperCase()}
+                {slides[slide].cabinName.toUpperCase()}
               </h1>
             </div>
             {slide === 0 && <div className="depth-layer" aria-hidden="true" />}
@@ -459,18 +479,14 @@ export default function Home() {
                 <p className="hero-caption" key={slide}>
                   {slides[slide].caption}
                 </p>
-                <p>
-                  Private A-frame cabin stays in Sri Lanka.
-                  <br />
-                  Two cabins. A slower pace.
-                </p>
+                <p>{renderMultiline(siteContent.heroSubtitle)}</p>
                 <a href="#packages" className="hero-link">
-                  Find your kind of escape <ArrowDown size={17} />
+                  {siteContent.heroCtaLabel} <ArrowDown size={17} />
                 </a>
                 <div className="slide-controls">
                   <button
                     aria-label="Previous slide"
-                    onClick={() => setSlide((slide + 3) % 4)}
+                    onClick={() => setSlide((slide + slides.length - 1) % slides.length)}
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -478,7 +494,7 @@ export default function Home() {
                     <button
                       key={i}
                       className={i === slide ? 'selected' : ''}
-                      aria-label={`Slide ${i + 1}: ${s.name}`}
+                      aria-label={`Slide ${i + 1}: ${s.cabinName}`}
                       aria-pressed={i === slide}
                       onClick={() => setSlide(i)}
                     >
@@ -487,7 +503,7 @@ export default function Home() {
                   ))}
                   <button
                     aria-label="Next slide"
-                    onClick={() => setSlide((slide + 1) % 4)}
+                    onClick={() => setSlide((slide + 1) % slides.length)}
                   >
                     <ChevronRight size={18} />
                   </button>
@@ -662,23 +678,15 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-foot">
-              <span>Made for doing a little less.</span>
-              <span>Sri Lanka · Naturally yours</span>
+              <span>{siteContent.heroFootLeft}</span>
+              <span>{siteContent.heroFootRight}</span>
             </div>
           </section>
           <section className="packages section" id="packages">
             <div className="section-head reveal">
-              <h2>
-                Choose your
-                <br />
-                cabin stay.
-              </h2>
+              <h2>{renderMultiline(siteContent.packagesHeading)}</h2>
               <div>
-                <p>
-                  Just the day, or a night under the trees.
-                  <br />
-                  Choose your cabin. Make the time yours.
-                </p>
+                <p>{renderMultiline(siteContent.packagesSubtitle)}</p>
                 <div
                   className={`segmented ${period === 'night' ? 'is-night' : ''}`}
                   role="group"
@@ -727,7 +735,7 @@ export default function Home() {
                       decoding="async"
                     />
                     <span className="photo-caption">
-                      {i === 0 ? 'A quiet kind of happy.' : 'A world of your own.'}
+                      {cabins[name].photoCaption}
                     </span>
                     <span className="cabin-name">{name}</span>
                   </div>
@@ -770,7 +778,7 @@ export default function Home() {
               ))}
             </div>
             <p className="sample-note">
-              Rates are synchronized live with our reservation calendar. Bank deposit instructions and a WhatsApp slip link are issued on request.
+              {siteContent.packagesNote}
             </p>
           </section>
           <section id="experience" className="experience section">
@@ -791,54 +799,24 @@ export default function Home() {
               </div>
             </div>
             <div className="experience-copy reveal" key={`${cabin}-${period}`}>
-              <h2>
-                Included in
-                <br />
-                your stay.
-              </h2>
+              <h2>{renderMultiline(siteContent.experienceHeading)}</h2>
               <span className="selection-label">
                 Your {cabin}{' '}
                 {period === 'day' ? 'day retreat' : 'overnight stay'}
               </span>
               <p>{current.description}</p>
               <div className="inclusions">
-                {[
-                  [
-                    BedDouble,
-                    period === 'night'
-                      ? 'Your own cosy A-frame'
-                      : 'A cabin, all to yourself',
-                    period === 'night'
-                      ? 'A double bed and a slow morning.'
-                      : 'Your private space for the day.',
-                  ],
-                  [
-                    Coffee,
-                    'A warm welcome',
-                    'Welcome drinks and freshly brewed coffee.',
-                  ],
-                  [
-                    Utensils,
-                    period === 'night'
-                      ? 'Good food, slow moments'
-                      : 'A little afternoon bite',
-                    period === 'night'
-                      ? 'Breakfast for two and a hot-dog snack.'
-                      : 'A hot-dog snack for each guest.',
-                  ],
-                  [
-                    TreePine,
-                    'Room to just be',
-                    'Private outdoor seating, wrapped in green.',
-                  ],
-                ].map(([Icon, title, desc]) => {
-                  const I = Icon as typeof Coffee;
+                {siteContent.inclusions.map((inc, idx) => {
+                  const icons = [BedDouble, Coffee, Utensils, TreePine];
+                  const I = icons[idx % icons.length] as typeof Coffee;
+                  const title = period === 'night' ? inc.titleNight : inc.titleDay;
+                  const desc = period === 'night' ? inc.descNight : inc.descDay;
                   return (
-                    <div key={String(title)} className="inclusion">
+                    <div key={`${idx}-${title}`} className="inclusion">
                       <I size={23} />
                       <div>
-                        <h3>{String(title)}</h3>
-                        <p>{String(desc)}</p>
+                        <h3>{title}</h3>
+                        <p>{desc}</p>
                       </div>
                     </div>
                   );
@@ -851,61 +829,38 @@ export default function Home() {
           </section>
           <section id="moments" className="moments section">
             <div className="section-head reveal">
-              <h2>
-                Life around
-                <br />
-                the cabins.
-              </h2>
-              <p>
-                That first sip. The sound of the trees.
-                <br />
-                The things you wish would last a little longer.
-              </p>
+              <h2>{renderMultiline(siteContent.momentsHeading)}</h2>
+              <p>{renderMultiline(siteContent.momentsSubtitle)}</p>
             </div>
             <div className="moment-grid">
-              <figure className="reveal">
-                <img
-                  src="/images/coffee.jpg"
-                  alt="Coffee for a slow morning"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-              <figure className="reveal">
-                <img
-                  src="/images/hero.webp"
-                  alt="An illuminated cabin surrounded by trees, concept visualization"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-              <figure className="reveal">
-                <img
-                  src="/images/forest.jpg"
-                  alt="Sunlight finding its way through the forest"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
+              {siteContent.moments.map((m, idx) => (
+                <figure key={`${idx}-${m.image}`} className="reveal">
+                  <img
+                    src={m.image}
+                    alt={m.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ))}
             </div>
           </section>
           <section
             id="booking"
             ref={bookingSectionRef}
             className={`booking section ${bookingBgLoaded ? 'bg-loaded' : ''}`}
+            style={
+              bookingBgLoaded
+                ? {
+                    backgroundImage: `linear-gradient(#172b24df,#172b24df), url("${encodeURI(siteContent.bookingBackgroundImage)}")`,
+                  }
+                : undefined
+            }
           >
             <div className="booking-intro reveal">
               <TreePine size={35} />
-              <h2>
-                Plan your
-                <br />
-                cabin stay.
-              </h2>
-              <p>
-                Choose your dates and submit your request.
-                <br />
-                Receive a booking code, bank details, and a WhatsApp slip link.
-              </p>
+              <h2>{renderMultiline(siteContent.bookingHeading)}</h2>
+              <p>{renderMultiline(siteContent.bookingSubtitle)}</p>
               <div className="booking-selection" data-ui>
                 <span>
                   {cabin} · {period === 'day' ? 'Day retreat' : 'Overnight'}
@@ -1098,10 +1053,7 @@ export default function Home() {
             <a className="brand" href="#home">
               <span className="brand-mark">Λ</span> caabana.
             </a>
-            <p>
-              A little closer to nature.
-              <br />A little closer to yourself.
-            </p>
+            <p>{renderMultiline(siteContent.footerTagline)}</p>
             <div>
               <a href="#packages">Our cabins</a>
               <a href="#experience">The experience</a>

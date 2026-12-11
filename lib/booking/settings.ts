@@ -5,6 +5,8 @@ if (typeof window !== 'undefined') {
   throw new Error('lib/booking/settings must never be imported in client-side code.');
 }
 
+import { DEFAULT_SITE_CONTENT, type SiteContent } from '@/lib/booking/site-content';
+
 export interface CabinRecord {
   id: number;
   slug: string;
@@ -14,6 +16,8 @@ export interface CabinRecord {
   dayPriceLkr: number;
   nightPriceLkr: number;
   maxGuests: number;
+  imageUrl: string;
+  photoCaption: string;
   isActive: boolean;
 }
 
@@ -36,7 +40,8 @@ export interface AppSettingsRecord {
 
 export async function getActiveCabins(client?: PoolClient): Promise<CabinRecord[]> {
   const sql = `
-    SELECT id, slug, name, tagline, description, day_price_lkr, night_price_lkr, max_guests, is_active
+    SELECT id, slug, name, tagline, description, day_price_lkr, night_price_lkr, max_guests,
+           image_url, photo_caption, is_active
     FROM cabins
     ORDER BY id ASC
   `;
@@ -53,8 +58,20 @@ export async function getActiveCabins(client?: PoolClient): Promise<CabinRecord[
     dayPriceLkr: Number(r.day_price_lkr),
     nightPriceLkr: Number(r.night_price_lkr),
     maxGuests: Number(r.max_guests),
+    imageUrl: String(r.image_url || '/images/hero.webp'),
+    photoCaption: String(r.photo_caption || ''),
     isActive: Boolean(r.is_active),
   }));
+}
+
+export async function getSiteContent(client?: PoolClient): Promise<SiteContent> {
+  const sql = `SELECT content FROM site_content WHERE singleton_guard = TRUE LIMIT 1`;
+  const res = client ? await client.query(sql) : await query(sql);
+  const raw = res.rows[0]?.content;
+  if (!raw || typeof raw !== 'object') {
+    return DEFAULT_SITE_CONTENT;
+  }
+  return { ...DEFAULT_SITE_CONTENT, ...(raw as Partial<SiteContent>) };
 }
 
 export async function getAppSettings(client?: PoolClient): Promise<AppSettingsRecord> {

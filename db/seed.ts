@@ -1,6 +1,7 @@
 import { config as loadEnv } from 'dotenv';
 import { Pool } from 'pg';
 import { hashPassword } from '../lib/security/password';
+import { DEFAULT_SITE_CONTENT } from '../lib/booking/site-content';
 
 loadEnv({ path: '.env.local' });
 loadEnv();
@@ -86,6 +87,13 @@ async function seed() {
         'Maximum 2 guests per cabin. Valid NIC or Passport is required upon arrival.',
         'Transfer the required deposit amount to the bank account shown using your booking reference as the payment remark, then send your transfer receipt via WhatsApp for verification.',
       ]
+    );
+
+    await client.query(
+      `INSERT INTO site_content (singleton_guard, content)
+       VALUES (TRUE, $1::jsonb)
+       ON CONFLICT (singleton_guard) DO NOTHING`,
+      [JSON.stringify(DEFAULT_SITE_CONTENT)]
     );
 
     const existingAdmin = await client.query<{ id: string }>(

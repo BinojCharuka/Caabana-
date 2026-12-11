@@ -599,8 +599,8 @@
     bottom: max(12px, env(safe-area-inset-bottom));
     z-index: 45;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
     padding: 6px;
     border-radius: 26px;
     background: rgb(23 39 34 / 88%);

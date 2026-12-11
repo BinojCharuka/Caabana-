@@ -58,9 +58,9 @@ export async function resolveCabin(
 ): Promise<CabinRecord | null> {
   const isNumeric = typeof cabinSlugOrId === 'number' || /^\d+$/.test(String(cabinSlugOrId));
   const sql = isNumeric
-    ? `SELECT id, slug, name, tagline, description, day_price_lkr, night_price_lkr, max_guests, is_active
+    ? `SELECT id, slug, name, tagline, description, day_price_lkr, night_price_lkr, max_guests, image_url, photo_caption, is_active
        FROM cabins WHERE id = $1 LIMIT 1`
-    : `SELECT id, slug, name, tagline, description, day_price_lkr, night_price_lkr, max_guests, is_active
+    : `SELECT id, slug, name, tagline, description, day_price_lkr, night_price_lkr, max_guests, image_url, photo_caption, is_active
        FROM cabins WHERE LOWER(slug) = LOWER($1) OR LOWER(name) = LOWER($1) LIMIT 1`;
 
   const param = isNumeric ? Number(cabinSlugOrId) : String(cabinSlugOrId).trim();
@@ -76,6 +76,8 @@ export async function resolveCabin(
     dayPriceLkr: Number(r.day_price_lkr),
     nightPriceLkr: Number(r.night_price_lkr),
     maxGuests: Number(r.max_guests),
+    imageUrl: String(r.image_url || '/images/hero.webp'),
+    photoCaption: String(r.photo_caption || ''),
     isActive: Boolean(r.is_active),
   };
 }

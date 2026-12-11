@@ -11,3 +11,4 @@ node_modules.reused
 .DS_Store
 .taste-skill/chrome*/
 .taste-skill/gate/
+storage/uploads/

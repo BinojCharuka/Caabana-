@@ -7,6 +7,7 @@ import {
   CalendarDays,
   ClipboardList,
   ExternalLink,
+  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -26,6 +27,7 @@ const navItems = [
   { href: '/admin/dashboard', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/calendar', label: 'Calendar', icon: CalendarDays },
   { href: '/admin/bookings', label: 'Bookings', icon: ClipboardList },
+  { href: '/admin/content', label: 'Content', icon: ImageIcon },
   { href: '/admin/reports', label: 'Reports', icon: BarChart3 },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
