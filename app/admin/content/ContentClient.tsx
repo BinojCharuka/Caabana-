@@ -50,9 +50,9 @@ function ImageField({
         headers: { 'X-CSRF-Token': csrfToken },
         body: form,
       });
-      const json = await res.json();
-      if (!res.ok) {
-        onError(json.error || 'Image upload failed.');
+      const json = (await res.json().catch(() => ({}))) as { error?: string; url?: string };
+      if (!res.ok || !json.url) {
+        onError(json.error || `Image upload failed (HTTP ${res.status}).`);
         return;
       }
       onChange(json.url);
