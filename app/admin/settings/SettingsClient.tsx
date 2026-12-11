@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { KeyRound, Save, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, KeyRound, Save, ShieldCheck } from 'lucide-react';
 import AdminShell from '@/app/admin/_components/AdminShell';
 
 interface CabinSetting {
@@ -43,6 +43,8 @@ export default function SettingsClient({
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
 
   const [setupToken, setSetupToken] = useState('');
   const [qrDataUrl, setQrDataUrl] = useState('');
@@ -331,11 +333,48 @@ export default function SettingsClient({
               <h2>Change Admin Password</h2>
               <div className="admin-field">
                 <label htmlFor="pw-cur">Current password</label>
-                <input id="pw-cur" type="password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
+                <div className="admin-password-wrap">
+                  <input
+                    id="pw-cur"
+                    type={showCurrentPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    required
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="admin-password-toggle"
+                    onClick={() => setShowCurrentPassword((v) => !v)}
+                    aria-label={showCurrentPassword ? 'Hide current password' : 'Show current password'}
+                    aria-pressed={showCurrentPassword}
+                  >
+                    {showCurrentPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                  </button>
+                </div>
               </div>
               <div className="admin-field">
                 <label htmlFor="pw-new">New password (12+ characters)</label>
-                <input id="pw-new" type="password" required minLength={12} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+                <div className="admin-password-wrap">
+                  <input
+                    id="pw-new"
+                    type={showNewPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    required
+                    minLength={12}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="admin-password-toggle"
+                    onClick={() => setShowNewPassword((v) => !v)}
+                    aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
+                    aria-pressed={showNewPassword}
+                  >
+                    {showNewPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                  </button>
+                </div>
               </div>
               <button type="submit" className="admin-btn admin-btn-dark" disabled={saving}>
                 <KeyRound size={16} aria-hidden="true" /> Update Password

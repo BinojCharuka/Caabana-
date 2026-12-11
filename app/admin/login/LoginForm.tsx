@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, KeyRound, Lock, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, Eye, EyeOff, KeyRound, Lock, ShieldCheck } from 'lucide-react';
 
 type ViewMode = 'login' | 'mfa' | 'forgot';
 
@@ -12,10 +12,12 @@ export default function LoginForm() {
   const [mode, setMode] = useState<ViewMode>('login');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [mfaCode, setMfaCode] = useState('');
   const [csrfToken, setCsrfToken] = useState('');
   const [recoveryCredential, setRecoveryCredential] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -44,7 +46,7 @@ export default function LoginForm() {
       router.push('/admin/dashboard');
       router.refresh();
     } catch {
-      setError('Unable to reach server. Please try again.');
+      setError('Unable to reach server. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -97,9 +99,11 @@ export default function LoginForm() {
       setPassword('');
       setRecoveryCredential('');
       setNewPassword('');
+      setShowPassword(false);
+      setShowNewPassword(false);
       setMode('login');
     } catch {
-      setError('Unable to process password recovery.');
+      setError('Unable to process password recovery. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -119,23 +123,25 @@ export default function LoginForm() {
 
         <h1>
           {mode === 'login' && 'Sign in to Caabana'}
-          {mode === 'mfa' && 'Two-factor verification'}
+          {mode === 'mfa' && 'Two-step verification'}
           {mode === 'forgot' && 'Admin password recovery'}
         </h1>
         <p>
           {mode === 'login' && 'Restricted single-administrator console for reservations and payments.'}
-          {mode === 'mfa' && 'Enter the 6-digit code from your authenticator app or an 8-character recovery code.'}
-          {mode === 'forgot' && 'Use a server-issued recovery token (npm run admin:reset-token) or an MFA recovery code.'}
+          {mode === 'mfa' && 'Enter the 6-digit code from your authenticator app or an 8-character backup code.'}
+          {mode === 'forgot' && 'Use a server-issued recovery token (npm run admin:reset-token) or an authenticator backup code.'}
         </p>
 
         {error && (
-          <div className="admin-alert admin-alert-error" role="alert" style={{ marginBottom: 16 }}>
-            {error}
+          <div className="admin-alert admin-alert-error" role="alert" style={{ marginBottom: 16, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+            <AlertCircle size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+            <span>{error}</span>
           </div>
         )}
         {notice && (
-          <div className="admin-alert admin-alert-success" role="status" style={{ marginBottom: 16 }}>
-            {notice}
+          <div className="admin-alert admin-alert-success" role="status" style={{ marginBottom: 16, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+            <CheckCircle2 size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+            <span>{notice}</span>
           </div>
         )}
 
@@ -156,15 +162,26 @@ export default function LoginForm() {
             </div>
             <div className="admin-field">
               <label htmlFor="admin-password">Password</label>
-              <input
-                id="admin-password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+              <div className="admin-password-wrap">
+                <input
+                  id="admin-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="admin-password-toggle"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                </button>
+              </div>
             </div>
             <button type="submit" className="admin-btn admin-btn-primary" disabled={loading}>
               <Lock size={16} aria-hidden="true" />
@@ -187,7 +204,7 @@ export default function LoginForm() {
         {mode === 'mfa' && (
           <form onSubmit={handleMfa} className="admin-form-grid">
             <div className="admin-field">
-              <label htmlFor="admin-mfa-code">Authenticator or recovery code</label>
+              <label htmlFor="admin-mfa-code">Authenticator or backup code</label>
               <input
                 id="admin-mfa-code"
                 name="code"
@@ -225,6 +242,7 @@ export default function LoginForm() {
               <input
                 id="forgot-username"
                 type="text"
+                autoComplete="username"
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -232,7 +250,7 @@ export default function LoginForm() {
               />
             </div>
             <div className="admin-field">
-              <label htmlFor="forgot-token">Recovery token or MFA recovery code</label>
+              <label htmlFor="forgot-token">Recovery token or backup code</label>
               <input
                 id="forgot-token"
                 type="text"
@@ -243,15 +261,27 @@ export default function LoginForm() {
               />
             </div>
             <div className="admin-field">
-              <label htmlFor="forgot-new-password">New password (min 12 chars)</label>
-              <input
-                id="forgot-new-password"
-                type="password"
-                required
-                minLength={12}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-              />
+              <label htmlFor="forgot-new-password">New password (12–128 characters)</label>
+              <div className="admin-password-wrap">
+                <input
+                  id="forgot-new-password"
+                  type={showNewPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  required
+                  minLength={12}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="admin-password-toggle"
+                  onClick={() => setShowNewPassword((v) => !v)}
+                  aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
+                  aria-pressed={showNewPassword}
+                >
+                  {showNewPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                </button>
+              </div>
             </div>
             <button type="submit" className="admin-btn admin-btn-primary" disabled={loading}>
               <KeyRound size={16} aria-hidden="true" />

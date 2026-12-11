@@ -15,7 +15,12 @@ const trackSchema = z.object({
     .trim()
     .toUpperCase()
     .regex(/^KBN-\d{4}-\d{5}$/, 'Enter a valid booking reference (e.g. KBN-2026-00841)'),
-  phoneNumber: z.string().trim().min(7, 'Enter your registered phone number').max(30),
+  phoneNumber: z
+    .string()
+    .trim()
+    .min(7, 'Enter your registered phone number')
+    .max(30)
+    .refine((v) => v.replace(/\D/g, '').length >= 7, 'Enter a valid phone number with at least 7 digits'),
 });
 
 export async function POST(req: NextRequest) {

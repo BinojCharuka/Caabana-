@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, MessageCircle, Search } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, Clock, MessageCircle, Search, XCircle } from 'lucide-react';
 import '@/app/admin/admin.css';
 
 interface TrackedBooking {
@@ -34,6 +34,14 @@ interface BankDetails {
 }
 
 const lkr = (n: number) => `LKR ${new Intl.NumberFormat('en-LK').format(n)}`;
+
+function bookingStatusLabel(status: string) {
+  if (status === 'CONFIRMED') return 'Confirmed';
+  if (status === 'PENDING_PAYMENT') return 'Waiting for deposit';
+  if (status === 'CANCELLED') return 'Cancelled';
+  if (status === 'EXPIRED') return 'Expired';
+  return status.replace('_', ' ');
+}
 
 export default function TrackBookingPage() {
   const [bookingReference, setBookingReference] = useState('');
@@ -71,7 +79,7 @@ export default function TrackBookingPage() {
       }
       setResult(json);
     } catch {
-      setError('Unable to reach server. Please try again.');
+      setError('Unable to reach server. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -102,10 +110,10 @@ export default function TrackBookingPage() {
 
         <h1>Check your reservation</h1>
         <p>
-          Enter your booking reference and registered phone number to view live stay status, verified payments, and remaining balance.
+          Enter your booking code and registered phone number to view stay status, verified payments, and remaining balance.
         </p>
 
-        <form onSubmit={handleLookup} className="admin-form-grid" style={{ marginBottom: 20 }}>
+        <form onSubmit={handleLookup} className="admin-form-grid" style={{ marginBottom: 18 }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
             <div className="admin-field">
               <label htmlFor="track-ref">Booking reference</label>
@@ -122,6 +130,7 @@ export default function TrackBookingPage() {
               <input
                 id="track-phone"
                 type="tel"
+                autoComplete="tel"
                 required
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
@@ -136,13 +145,14 @@ export default function TrackBookingPage() {
         </form>
 
         {error && (
-          <div className="admin-alert admin-alert-error" role="alert">
-            {error}
+          <div className="admin-alert admin-alert-error" role="alert" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+            <AlertCircle size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+            <span>{error}</span>
           </div>
         )}
 
         {result && (
-          <div style={{ display: 'grid', gap: 14, borderTop: '1px solid rgb(36 51 47 / 12%)', paddingTop: 18 }}>
+          <div role="status" style={{ display: 'grid', gap: 14, borderTop: '1px solid rgb(36 51 47 / 12%)', paddingTop: 18 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <strong style={{ fontSize: 18 }}>{result.booking.bookingReference}</strong>
               <span
@@ -154,7 +164,14 @@ export default function TrackBookingPage() {
                     : 'status-cancelled'
                 }`}
               >
-                {result.booking.bookingStatus.replace('_', ' ')}
+                {result.booking.bookingStatus === 'CONFIRMED' ? (
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                ) : result.booking.bookingStatus === 'PENDING_PAYMENT' ? (
+                  <Clock size={13} aria-hidden="true" />
+                ) : (
+                  <XCircle size={13} aria-hidden="true" />
+                )}
+                {bookingStatusLabel(result.booking.bookingStatus)}
               </span>
             </div>
 

@@ -84,6 +84,7 @@ export default function CalendarClient({
   csrfToken: string;
 }) {
   const [view, setView] = useState<ViewMode>('month');
+  const [cabinFilter, setCabinFilter] = useState<'ALL' | 'Bliss' | 'Escape'>('ALL');
   const [anchorDate, setAnchorDate] = useState<string>(todayIso);
   const [data, setData] = useState<CalendarResponse | null>(null);
   const [selected, setSelected] = useState<CalendarBooking | null>(null);
@@ -193,10 +194,20 @@ export default function CalendarClient({
   }
 
   const confirmedByDay = (day: string) =>
-    (data?.confirmedBookings || []).filter((b) => b.check_in <= day && day < b.effective_end_date);
+    (data?.confirmedBookings || []).filter(
+      (b) =>
+        (cabinFilter === 'ALL' || b.cabin_name === cabinFilter) &&
+        b.check_in <= day &&
+        day < b.effective_end_date
+    );
 
   const holdsByDay = (day: string) =>
-    (data?.pendingHolds || []).filter((b) => b.check_in <= day && day < b.effective_end_date);
+    (data?.pendingHolds || []).filter(
+      (b) =>
+        (cabinFilter === 'ALL' || b.cabin_name === cabinFilter) &&
+        b.check_in <= day &&
+        day < b.effective_end_date
+    );
 
   const currentMonthPrefix = anchorDate.slice(0, 7);
 
@@ -338,7 +349,24 @@ export default function CalendarClient({
             <strong style={{ marginLeft: 8, fontSize: 16 }}>{range.monthLabel}</strong>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <select
+              aria-label="Filter calendar by cabin"
+              value={cabinFilter}
+              onChange={(e) => setCabinFilter(e.target.value as typeof cabinFilter)}
+              style={{
+                minHeight: 38,
+                padding: '6px 10px',
+                borderRadius: 8,
+                border: '1px solid rgb(36 51 47 / 20%)',
+                background: '#fff',
+                fontSize: 13,
+              }}
+            >
+              <option value="ALL">All cabins</option>
+              <option value="Bliss">Bliss only</option>
+              <option value="Escape">Escape only</option>
+            </select>
             <div style={{ display: 'flex', gap: 8, fontSize: 12 }}>
               <span className="status-pill status-confirmed">Confirmed</span>
               <span className="status-pill status-pending">Waiting for deposit</span>

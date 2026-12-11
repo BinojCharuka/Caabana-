@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Search, XCircle } from 'lucide-react';
 import AdminShell from '@/app/admin/_components/AdminShell';
 
 interface BookingRow {
@@ -57,6 +57,7 @@ export default function BookingsClient({
   initialStatus?: string;
 }) {
   const [status, setStatus] = useState(initialStatus);
+  const [sortBy, setSortBy] = useState<'created_at' | 'check_in'>('created_at');
   const [queryText, setQueryText] = useState('');
   const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -66,7 +67,7 @@ export default function BookingsClient({
     setLoading(true);
     setError('');
     try {
-      const params = new URLSearchParams({ status, q: queryText });
+      const params = new URLSearchParams({ status, q: queryText, sort: sortBy });
       const res = await fetch(`/api/admin/bookings?${params.toString()}`, {
         cache: 'no-store',
       });
@@ -81,7 +82,7 @@ export default function BookingsClient({
     } finally {
       setLoading(false);
     }
-  }, [queryText, status]);
+  }, [queryText, sortBy, status]);
 
   useEffect(() => {
     void loadBookings();
@@ -121,32 +122,50 @@ export default function BookingsClient({
             ))}
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void loadBookings();
-            }}
-            style={{ display: 'flex', gap: 8, minWidth: 250 }}
-          >
-            <input
-              type="search"
-              aria-label="Search booking code, name or phone"
-              placeholder="Search KBN code, name, phone"
-              value={queryText}
-              onChange={(e) => setQueryText(e.target.value)}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <select
+              aria-label="Sort bookings"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as 'created_at' | 'check_in')}
               style={{
                 minHeight: 40,
-                padding: '8px 12px',
+                padding: '6px 10px',
                 borderRadius: 8,
                 border: '1px solid rgb(36 51 47 / 20%)',
-                flex: 1,
+                background: '#fff',
                 fontSize: 13,
               }}
-            />
-            <button type="submit" className="admin-btn admin-btn-secondary" style={{ minHeight: 40 }} aria-label="Search">
-              <Search size={16} />
-            </button>
-          </form>
+            >
+              <option value="created_at">Sort: Newest first</option>
+              <option value="check_in">Sort: Check-in date</option>
+            </select>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void loadBookings();
+              }}
+              style={{ display: 'flex', gap: 8, minWidth: 230 }}
+            >
+              <input
+                type="search"
+                aria-label="Search booking code, name or phone"
+                placeholder="Search KBN code, name, phone"
+                value={queryText}
+                onChange={(e) => setQueryText(e.target.value)}
+                style={{
+                  minHeight: 40,
+                  padding: '8px 12px',
+                  borderRadius: 8,
+                  border: '1px solid rgb(36 51 47 / 20%)',
+                  flex: 1,
+                  fontSize: 13,
+                }}
+              />
+              <button type="submit" className="admin-btn admin-btn-secondary" style={{ minHeight: 40 }} aria-label="Search">
+                <Search size={16} />
+              </button>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -199,6 +218,13 @@ export default function BookingsClient({
                     </td>
                     <td>
                       <span className={`status-pill ${statusClass(b.booking_status)}`}>
+                        {b.booking_status === 'CONFIRMED' ? (
+                          <CheckCircle2 size={12} aria-hidden="true" />
+                        ) : b.booking_status === 'PENDING_PAYMENT' ? (
+                          <Clock size={12} aria-hidden="true" />
+                        ) : (
+                          <XCircle size={12} aria-hidden="true" />
+                        )}
                         {bookingStatusText(b.booking_status)}
                       </span>
                     </td>

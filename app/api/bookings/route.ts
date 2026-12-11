@@ -21,7 +21,12 @@ const createPublicBookingSchema = z.object({
     .optional(),
   guestsCount: z.number().int().min(1).max(10),
   customerName: z.string().trim().min(2, 'Please enter your full name').max(120),
-  customerPhone: z.string().trim().min(7, 'Please enter a valid phone number').max(30),
+  customerPhone: z
+    .string()
+    .trim()
+    .min(7, 'Please enter a valid phone number')
+    .max(30)
+    .refine((v) => v.replace(/\D/g, '').length >= 7, 'Please enter a valid phone number with at least 7 digits'),
   customerEmail: z
     .string()
     .trim()

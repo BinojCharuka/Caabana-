@@ -1,7 +1,19 @@
+:root {
+  --admin-bg: #f4f6f3;
+  --admin-surface: #ffffff;
+  --admin-surface-muted: #f7f9f7;
+  --admin-sidebar: #172722;
+  --admin-text: var(--ink, #24332f);
+  --admin-text-muted: #4f6259;
+  --admin-border: rgb(36 51 47 / 12%);
+  --admin-border-strong: rgb(36 51 47 / 24%);
+  --admin-focus: #235fdb;
+}
+
 .admin-shell {
   min-height: 100svh;
-  background: #f4f6f3;
-  color: var(--ink);
+  background: var(--admin-bg);
+  color: var(--admin-text);
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
 }
@@ -249,11 +261,49 @@
 .status-pill {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   padding: 3px 9px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
+}
+
+.admin-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-password-wrap input {
+  padding-right: 46px;
+}
+
+.admin-password-toggle {
+  position: absolute;
+  right: 4px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--admin-text-muted);
+}
+
+.admin-password-toggle:hover {
+  background: rgb(36 51 47 / 7%);
+  color: var(--admin-text);
+}
+
+.admin-field input:focus-visible,
+.admin-field select:focus-visible,
+.admin-field textarea:focus-visible,
+.admin-btn:focus-visible,
+.admin-password-toggle:focus-visible {
+  outline: 2px solid var(--admin-focus);
+  outline-offset: 2px;
 }
 
 .status-confirmed,

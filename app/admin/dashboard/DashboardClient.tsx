@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, RefreshCw } from 'lucide-react';
+import { AlertCircle, ArrowRight, CalendarDays, CheckCircle2, Clock, RefreshCw } from 'lucide-react';
 import AdminShell from '@/app/admin/_components/AdminShell';
 
 interface OverviewData {
@@ -74,6 +74,7 @@ export default function DashboardClient({
   const [data, setData] = useState<OverviewData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [lastUpdated, setLastUpdated] = useState('');
 
   async function loadOverview() {
     setLoading(true);
@@ -86,6 +87,7 @@ export default function DashboardClient({
         return;
       }
       setData(json);
+      setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     } catch {
       setError('Unable to reach server.');
     } finally {
@@ -107,7 +109,11 @@ export default function DashboardClient({
       username={username}
       csrfToken={csrfToken}
       title="Overview"
-      subtitle="Today's check-ins, pending deposit slips, and verified payments."
+      subtitle={
+        lastUpdated
+          ? `Today's check-ins, pending deposit slips, and verified payments · Updated ${lastUpdated}`
+          : "Today's check-ins, pending deposit slips, and verified payments."
+      }
       actions={
         <>
           <Link href="/admin/calendar" className="admin-btn admin-btn-dark">
@@ -125,8 +131,22 @@ export default function DashboardClient({
       }
     >
       {error && (
-        <div className="admin-alert admin-alert-error" role="alert" style={{ marginBottom: 16 }}>
-          {error}
+        <div
+          className="admin-alert admin-alert-error"
+          role="alert"
+          style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <AlertCircle size={16} aria-hidden="true" /> {error}
+          </span>
+          <button
+            type="button"
+            className="admin-btn admin-btn-secondary"
+            style={{ minHeight: 36, padding: '6px 12px' }}
+            onClick={() => void loadOverview()}
+          >
+            Retry
+          </button>
         </div>
       )}
 
@@ -252,6 +272,11 @@ export default function DashboardClient({
                           <td>{b.customer_name}</td>
                           <td className="admin-num">
                             <span className={`status-pill status-${b.payment_status.toLowerCase()}`}>
+                              {b.payment_status === 'PAID' ? (
+                                <CheckCircle2 size={12} aria-hidden="true" />
+                              ) : (
+                                <Clock size={12} aria-hidden="true" />
+                              )}
                               {paymentLabel(b.payment_status)}
                             </span>
                           </td>

@@ -14,6 +14,7 @@ interface ReportsResponse {
     outstandingConfirmedLkr: number;
     outstandingPendingLkr: number;
   };
+  dailyRevenue?: Array<{ day: string; verifiedLkr: number; txCount: number }>;
   monthlyRevenue: Array<{ month: string; verifiedLkr: number; txCount: number }>;
   yearlyRevenue: Array<{ year: string; verifiedLkr: number; txCount: number }>;
   byCabin: Array<{
@@ -45,6 +46,7 @@ export default function ReportsClient({
 }) {
   const [reports, setReports] = useState<ReportsResponse | null>(null);
   const [logs, setLogs] = useState<AuditLogRow[]>([]);
+  const [periodTab, setPeriodTab] = useState<'monthly' | 'daily' | 'yearly'>('monthly');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -116,7 +118,22 @@ export default function ReportsClient({
 
           <div className="admin-grid-2">
             <section className="admin-card">
-              <h2 style={{ marginBottom: 12 }}>Monthly &amp; Yearly Income</h2>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
+                <h2>Income Breakdown</h2>
+                <div style={{ display: 'flex', gap: 4 }} role="group" aria-label="Income period">
+                  {(['daily', 'monthly', 'yearly'] as const).map((tab) => (
+                    <button
+                      key={tab}
+                      type="button"
+                      className={`admin-btn ${periodTab === tab ? 'admin-btn-dark' : 'admin-btn-secondary'}`}
+                      style={{ minHeight: 34, padding: '4px 10px', textTransform: 'capitalize' }}
+                      onClick={() => setPeriodTab(tab)}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="admin-table-wrap">
                 <table className="admin-table">
                   <thead>
@@ -127,20 +144,48 @@ export default function ReportsClient({
                     </tr>
                   </thead>
                   <tbody>
-                    {reports.monthlyRevenue.map((m) => (
-                      <tr key={m.month}>
-                        <td style={{ fontWeight: 600 }}>{m.month}</td>
-                        <td className="admin-num">{m.txCount}</td>
-                        <td className="admin-num" style={{ fontWeight: 600 }}>{lkr(m.verifiedLkr)}</td>
-                      </tr>
-                    ))}
-                    {reports.yearlyRevenue.map((y) => (
-                      <tr key={`y-${y.year}`} style={{ background: '#f7f9f7' }}>
-                        <td style={{ fontWeight: 700 }}>Year {y.year}</td>
-                        <td className="admin-num">{y.txCount}</td>
-                        <td className="admin-num" style={{ fontWeight: 700 }}>{lkr(y.verifiedLkr)}</td>
-                      </tr>
-                    ))}
+                    {periodTab === 'daily' &&
+                      (reports.dailyRevenue && reports.dailyRevenue.length > 0 ? (
+                        reports.dailyRevenue.map((d) => (
+                          <tr key={d.day}>
+                            <td style={{ fontWeight: 600 }}>{d.day}</td>
+                            <td className="admin-num">{d.txCount}</td>
+                            <td className="admin-num" style={{ fontWeight: 600 }}>{lkr(d.verifiedLkr)}</td>
+                          </tr>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan={3} style={{ color: '#5b6d64' }}>No daily payments recorded in the last 14 days.</td>
+                        </tr>
+                      ))}
+                    {periodTab === 'monthly' &&
+                      (reports.monthlyRevenue.length > 0 ? (
+                        reports.monthlyRevenue.map((m) => (
+                          <tr key={m.month}>
+                            <td style={{ fontWeight: 600 }}>{m.month}</td>
+                            <td className="admin-num">{m.txCount}</td>
+                            <td className="admin-num" style={{ fontWeight: 600 }}>{lkr(m.verifiedLkr)}</td>
+                          </tr>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan={3} style={{ color: '#5b6d64' }}>No monthly payments recorded yet.</td>
+                        </tr>
+                      ))}
+                    {periodTab === 'yearly' &&
+                      (reports.yearlyRevenue.length > 0 ? (
+                        reports.yearlyRevenue.map((y) => (
+                          <tr key={`y-${y.year}`}>
+                            <td style={{ fontWeight: 700 }}>Year {y.year}</td>
+                            <td className="admin-num">{y.txCount}</td>
+                            <td className="admin-num" style={{ fontWeight: 700 }}>{lkr(y.verifiedLkr)}</td>
+                          </tr>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan={3} style={{ color: '#5b6d64' }}>No yearly payments recorded yet.</td>
+                        </tr>
+                      ))}
                   </tbody>
                 </table>
               </div>

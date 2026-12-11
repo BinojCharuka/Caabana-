@@ -72,6 +72,8 @@ export default function BookingDetailClient({
 
   const [depositEdit, setDepositEdit] = useState('');
   const [notesEdit, setNotesEdit] = useState('');
+  const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
+  const [cancellationReason, setCancellationReason] = useState('');
   const [busy, setBusy] = useState(false);
 
   const loadDetail = useCallback(async () => {
@@ -149,6 +151,8 @@ export default function BookingDetailClient({
         body: JSON.stringify(
           action === 'update'
             ? { action: 'update', requiredDepositLkr: Number(depositEdit), internalNotes: notesEdit }
+            : action === 'cancel'
+            ? { action: 'cancel', cancellationReason: cancellationReason.trim() || undefined }
             : { action }
         ),
       });
@@ -157,6 +161,8 @@ export default function BookingDetailClient({
         setError(json.error || 'Action failed.');
         return;
       }
+      setConfirmCancelOpen(false);
+      setCancellationReason('');
       setNotice(
         action === 'confirm'
           ? 'Booking confirmed and added to the calendar.'
@@ -285,17 +291,66 @@ export default function BookingDetailClient({
                       <CheckCircle2 size={16} aria-hidden="true" /> Confirm Booking
                     </button>
                   )}
-                  {booking.booking_status !== 'CANCELLED' && (
+                  {booking.booking_status !== 'CANCELLED' && !confirmCancelOpen && (
                     <button
                       type="button"
                       className="admin-btn admin-btn-danger"
                       disabled={busy}
-                      onClick={() => void handleAction('cancel')}
+                      onClick={() => setConfirmCancelOpen(true)}
                     >
-                      <XCircle size={16} aria-hidden="true" /> Cancel
+                      <XCircle size={16} aria-hidden="true" /> Cancel Booking
                     </button>
                   )}
                 </div>
+                {confirmCancelOpen && booking.booking_status !== 'CANCELLED' && (
+                  <div
+                    role="region"
+                    aria-label="Confirm booking cancellation"
+                    style={{
+                      marginTop: 4,
+                      padding: 12,
+                      borderRadius: 10,
+                      background: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      display: 'grid',
+                      gap: 10,
+                    }}
+                  >
+                    <p style={{ fontSize: 13, color: '#991b1b', fontWeight: 600 }}>
+                      Cancel {booking.booking_reference}? This will release the cabin dates immediately.
+                    </p>
+                    <div className="admin-field">
+                      <label htmlFor="cancel-reason">Cancellation reason (optional)</label>
+                      <input
+                        id="cancel-reason"
+                        value={cancellationReason}
+                        onChange={(e) => setCancellationReason(e.target.value)}
+                        placeholder="Guest requested cancellation / deposit timeout"
+                      />
+                    </div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="admin-btn admin-btn-danger"
+                        disabled={busy}
+                        onClick={() => void handleAction('cancel')}
+                      >
+                        Confirm Cancellation
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-btn admin-btn-secondary"
+                        disabled={busy}
+                        onClick={() => {
+                          setConfirmCancelOpen(false);
+                          setCancellationReason('');
+                        }}
+                      >
+                        Keep Booking
+                      </button>
+                    </div>
+                  </div>
+                )}
                 {booking.booking_status === 'PENDING_PAYMENT' &&
                   booking.verified_paid_lkr < booking.required_deposit_lkr && (
                     <p style={{ fontSize: 12, color: '#854d0e' }}>

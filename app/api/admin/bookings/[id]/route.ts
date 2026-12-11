@@ -119,14 +119,23 @@ export async function PATCH(
           throw new AvailabilityError('Booking is already cancelled.', 409);
         }
 
+        const cleanReason = parsed.data.cancellationReason
+          ? sanitizePlainText(parsed.data.cancellationReason, 300)
+          : null;
+
         await client.query(
           `UPDATE bookings
            SET booking_status = 'CANCELLED',
                cancelled_at = NOW(),
                hold_expires_at = NULL,
+               internal_notes = CASE
+                 WHEN $2::text IS NOT NULL AND $2::text <> ''
+                 THEN COALESCE(NULLIF(internal_notes, '') || E'\n', '') || 'Cancelled: ' || $2::text
+                 ELSE internal_notes
+               END,
                updated_at = NOW()
            WHERE id = $1`,
-          [id]
+          [id, cleanReason]
         );
 
         await recordAuditEvent(
@@ -140,9 +149,7 @@ export async function PATCH(
             metadata: {
               bookingReference: row.booking_reference,
               previousStatus: row.booking_status,
-              reason: parsed.data.cancellationReason
-                ? sanitizePlainText(parsed.data.cancellationReason, 300)
-                : null,
+              reason: cleanReason,
             },
           },
           client

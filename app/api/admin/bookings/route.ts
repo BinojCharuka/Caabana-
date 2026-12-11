@@ -24,7 +24,12 @@ const createAdminBookingSchema = z.object({
   checkOut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   guestsCount: z.number().int().min(1).max(10),
   customerName: z.string().trim().min(2).max(120),
-  customerPhone: z.string().trim().min(7).max(30),
+  customerPhone: z
+    .string()
+    .trim()
+    .min(7)
+    .max(30)
+    .refine((v) => v.replace(/\D/g, '').length >= 7, 'Phone number must contain at least 7 digits'),
   customerEmail: z.string().trim().email().max(150).optional().or(z.literal('')),
   specialRequests: z.string().max(500).optional(),
   requiredDepositOverrideLkr: z.number().int().min(0).max(10_000_000).optional(),
