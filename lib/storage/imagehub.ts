@@ -11,7 +11,7 @@ export function isImageHubConfigured(): boolean {
   const baseUrl = env.IMAGEHUB_BASE_URL?.trim() || '';
   if (!baseUrl || !key) return false;
   if (key === 'ih_live_your_secret_key') return false;
-  return key.startsWith('ih_live_') && /^https?:\/\//i.test(baseUrl);
+  return key.length >= 16 && /^https?:\/\//i.test(baseUrl);
 }
 
 export async function uploadToImageHubStorage(params: {

@@ -104,9 +104,23 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (process.env.VERCEL === '1') {
+      return jsonError(
+        'Cloud image storage is not configured. Set IMAGEHUB_PROJECT_ID, IMAGEHUB_API_KEY, and IMAGEHUB_BASE_URL in your Vercel environment variables.',
+        503
+      );
+    }
+
     const uploadDir = path.join(process.cwd(), 'storage', 'uploads');
-    await fs.mkdir(uploadDir, { recursive: true });
-    await fs.writeFile(path.join(uploadDir, safeFilename), buffer, { mode: 0o644 });
+    try {
+      await fs.mkdir(uploadDir, { recursive: true });
+      await fs.writeFile(path.join(uploadDir, safeFilename), buffer, { mode: 0o644 });
+    } catch {
+      return jsonError(
+        'Local filesystem is read-only. Configure IMAGEHUB_PROJECT_ID, IMAGEHUB_API_KEY, and IMAGEHUB_BASE_URL for cloud storage.',
+        503
+      );
+    }
 
     await recordAuditEvent({
       action: 'SITE_IMAGE_UPLOADED',
